@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="te">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APTET 2026 - CDP | sureshmathsmaterial | GRAND TEST 23</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Quiz 8 Theme: Teal and Orange */
+        .header-section {
+            text-align: center;
+            background: linear-gradient(135deg, #008080, #004d40);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-section h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .header-section h2 {
+            margin: 10px 0 5px 0;
+            font-size: 22px;
+            color: #ff9800;
+        }
+
+        .header-section h3 {
+            margin: 0;
+            font-size: 18px;
+            color: #e0f2f1;
+            font-weight: normal;
+        }
+
+        /* Sticky Top Navigation & Score Bar */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: #ffffff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            border: 1px solid #008080;
+        }
+
+        .home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #008080, #004d40);
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .home-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.03);
+        }
+
+        .score-panel {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            flex-wrap: wrap;
+        }
+
+        .score-box {
+            background: #e0f2f1;
+            color: #004d40;
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid #80cbc4;
+        }
+
+        .score-box strong {
+            font-size: 15px;
+        }
+
+        .footer-section {
+            text-align: center;
+            background-color: #e0f2f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            border: 1px solid #80cbc4;
+            color: #004d40;
+            line-height: 1.6;
+        }
+
+        .footer-section p {
+            margin: 2px 0;
+            font-size: 16px;
+        }
+
+        .footer-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #d84315;
+            margin-bottom: 5px !important;
+        }
+
+        .question-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 25px;
+            background-color: #fafafa;
+        }
+
+        .question-text {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .lang-en {
+            color: #00695c;
+            margin-bottom: 5px;
+        }
+
+        .lang-te {
+            color: #e65100;
+            margin-bottom: 15px;
+        }
+
+        .options {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .options li {
+            margin-bottom: 10px;
+            padding: 10px;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .options li:hover {
+            background: #e0f2f1;
+        }
+
+        input[type="radio"] {
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        .btn-group {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        button {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-hint {
+            background-color: #ff9800;
+            color: white;
+        }
+
+        .btn-hint:hover {
+            background-color: #f57c00;
+        }
+
+        .btn-check {
+            background-color: #00897b;
+            color: white;
+        }
+
+        .btn-check:hover {
+            background-color: #00695c;
+        }
+
+        .feedback-box {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 5px;
+            display: none;
+            font-size: 15px;
+        }
+
+        .correct {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #c8e6c9;
+        }
+
+        .incorrect {
+            background-color: #fbe9e7;
+            color: #d84315;
+            border: 1px solid #ffab91;
+        }
+
+        .explanation {
+            margin-top: 10px;
+            font-style: italic;
+            border-top: 1px solid #ccc;
+            padding-top: 10px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+
+        .modal-content {
+            background-color: #fff;
+            margin: 15% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 60%;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: black;
+        }
+
+        @media (max-width: 600px) {
+            .modal-content {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="top-nav">
+            <a href="index.html" class="home-btn">🏠 Home</a>
+            <div class="score-panel">
+                <div class="score-box">Attempted: <strong id="cdp-attempted">0/30</strong></div>
+                <div class="score-box">Correct: <strong id="cdp-correct" style="color:#2e7d32;">0</strong></div>
+                <div class="score-box">Wrong: <strong id="cdp-wrong" style="color:#c62828;">0</strong></div>
+                <div class="score-box">Score: <strong id="cdp-score">0 / 30</strong></div>
+            </div>
+        </div>
+
+        <div class="header-section">
+            <h2>SURESHMATHS MATERIAL</h2>
+            <h1>APTET 2026 - CDP</h1>
+
+            <h3>GRAND TEST - 23</h3>
+        </div>
+
+        <div id="quiz-container"></div>
+
+        <div class="footer-section">
+            <p style="color: #7f8c8d; font-size: 14px; margin-bottom: 10px;"><i>Prepared & Developed by</i></p>
+            <p class="footer-name">K. Muneeswara Reddy</p>
+            <!-- <p><b>SA (Maths)</b></p>
+            <p>ZPHS Gundeligunta</p>
+            <p>Tirupati dist</p> -->
+        </div>
+
+    </div>
+
+    <div id="hintModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeHint()">&times;</span>
+            <h3 style="color:#ff9800;">💡 Hint / సూచన</h3>
+            <p id="hintTextEn" class="lang-en" style="font-weight:bold;"></p>
+            <p id="hintTextTe" class="lang-te" style="font-weight:bold;"></p>
+        </div>
+    </div>
+
+    <script>
+        const questionsData = [
+            {
+                id: 1,
+                q_en: "A child sees a zebra for the first time and calls it a 'horse with stripes'. According to Piaget, which cognitive process is the child using?",
+                q_te: "ఒక పిల్లవాడు మొదటిసారి జీబ్రాను చూసి దానిని 'చారలున్న గుర్రం' అని పిలుస్తాడు. పియాజె ప్రకారం, పిల్లవాడు ఏ సంజ్ఞానాత్మక ప్రక్రియను ఉపయోగిస్తున్నాడు?",
+                options: [
+                    { id: "A", en: "Accommodation", te: "అనుగుణ్యం" },
+                    { id: "B", en: "Assimilation", te: "సాంశీకరణం (Assimilation)" },
+                    { id: "C", en: "Object Permanence", te: "వస్తు స్థిరత్వం" },
+                    { id: "D", en: "Conservation", te: "పదిలపరుచుకునే భావన" }
+                ],
+                answer: "B",
+                hint_en: "Fitting new information into an existing schema.", hint_te: "కొత్త సమాచారాన్ని ఇప్పటికే ఉన్న జ్ఞానానికి జతచేయడం.",
+                exp_en: "Assimilation is the process of taking in new information and fitting it into an existing schema (the concept of a horse).",
+                exp_te: "తనకున్న పాత జ్ఞానం (గుర్రం ఆకారం) ఆధారంగా కొత్త వస్తువును (జీబ్రాను) అర్థం చేసుకోవడాన్ని సాంశీకరణం అంటారు."
+            },
+            {
+                id: 2,
+                q_en: "A teacher allows her students to create their own math problems based on a recent field trip. This pedagogical approach aligns best with:",
+                q_te: "ఇటీవలి ఫీల్డ్ ట్రిప్ ఆధారంగా విద్యార్థులు తమ స్వంత గణిత సమస్యలను సృష్టించుకోవడానికి ఉపాధ్యాయురాలు అనుమతిస్తుంది. ఈ బోధనా విధానం దేనితో సరిపోతుంది?",
+                options: [
+                    { id: "A", en: "Behaviorism", te: "ప్రవర్తనావాదం" },
+                    { id: "B", en: "Constructivism", te: "నిర్మాణాత్మక వాదం (Constructivism)" },
+                    { id: "C", en: "Psychoanalysis", te: "మనోవిశ్లేషణ" },
+                    { id: "D", en: "Rote Learning", te: "బట్టీ అభ్యసనం" }
+                ],
+                answer: "B",
+                hint_en: "Students building their own knowledge from experiences.", hint_te: "అనుభవాల నుండి జ్ఞానాన్ని నిర్మించుకోవడం.",
+                exp_en: "Constructivism emphasizes that learners actively construct their own knowledge and meaning from their experiences.",
+                exp_te: "విద్యార్థులు తమ నిజ జీవిత అనుభవాలను ఉపయోగించి స్వయంగా జ్ఞానాన్ని నిర్మించుకోవడాన్ని నిర్మాణాత్మక వాదం అంటారు."
+            },
+            {
+                id: 3,
+                q_en: "A 5-year-old child believes that a tall, narrow glass holds more water than a short, wide glass, even after seeing the water poured from one to the other. This shows a lack of:",
+                q_te: "ఒక గ్లాసు నుండి మరొక గ్లాసులోకి నీరు పోయడం చూసిన తర్వాత కూడా, పొట్టి మరియు వెడల్పాటి గ్లాసు కంటే పొడవాటి, ఇరుకైన గ్లాసులో ఎక్కువ నీరు ఉంటుందని 5 ఏళ్ల పిల్లవాడు నమ్ముతాడు. ఇది దేని లోపాన్ని చూపుతుంది?",
+                options: [
+                    { id: "A", en: "Animism", te: "సర్వాత్మక వాదం" },
+                    { id: "B", en: "Conservation", te: "పదిలపరుచుకునే భావన (Conservation)" },
+                    { id: "C", en: "Egocentrism", te: "అహంకేంద్ర వాదం" },
+                    { id: "D", en: "Centration", te: "కేంద్రీకరణం" }
+                ],
+                answer: "B",
+                hint_en: "Understanding that quantity remains the same despite shape changes.", hint_te: "ఆకారం మారినా పరిమాణం మారదు అని అర్థం చేసుకోవడం.",
+                exp_en: "Conservation is the understanding that something stays the same in quantity even though its appearance changes. Pre-operational children lack this.",
+                exp_te: "పాత్ర ఆకారం మారినంత మాత్రాన పరిమాణం మారదు అనే తార్కిక ఆలోచన లేకపోవడాన్ని 'పదిలపరుచుకునే భావన' లోపంగా పియాజె పేర్కొన్నారు."
+            },
+            {
+                id: 4,
+                q_en: "A student who is bullied at school comes home and kicks his pet dog. Which defense mechanism is he using?",
+                q_te: "పాఠశాలలో వేధింపులకు గురైన (బుల్లీ చేయబడిన) విద్యార్థి ఇంటికి వచ్చి తన పెంపుడు కుక్కను తన్నుతాడు. అతను ఏ రక్షక తంత్రాన్ని ఉపయోగిస్తున్నాడు?",
+                options: [
+                    { id: "A", en: "Repression", te: "దమనం" },
+                    { id: "B", en: "Displacement", te: "విస్థాపనం (Displacement)" },
+                    { id: "C", en: "Projection", te: "ప్రక్షేపణం" },
+                    { id: "D", en: "Sublimation", te: "ఉదాత్తీకరణం" }
+                ],
+                answer: "B",
+                hint_en: "Shifting anger to a safer, weaker target.", hint_te: "కోపాన్ని బలహీనులపై చూపించడం.",
+                exp_en: "Displacement involves taking out our frustrations, feelings, and impulses on people or objects that are less threatening.",
+                exp_te: "తాను కోపం చూపించలేని వ్యక్తిపై (బుల్లీ చేసేవాడిపై) ఉన్న కోపాన్ని, బలహీనమైన మరొక జీవి లేదా వస్తువుపై (కుక్కపై) చూపించడాన్ని విస్థాపనం అంటారు."
+            },
+            {
+                id: 5,
+                q_en: "In Vygotsky's socio-cultural theory, the term 'Scaffolding' means:",
+                q_te: "వైగోట్స్కీ సామాజిక-సాంస్కృతిక సిద్ధాంతంలో, 'స్కాఫోల్డింగ్' (Scaffolding) అనగా ఏమిటి?",
+                options: [
+                    { id: "A", en: "Providing permanent physical support.", te: "శాశ్వత భౌతిక మద్దతును అందించడం." },
+                    { id: "B", en: "Temporary support given to a child to help them achieve a task they cannot do alone.", te: "పిల్లవాడు ఒంటరిగా చేయలేని పనిని సాధించడంలో సహాయపడటానికి ఇచ్చే తాత్కాలిక మద్దతు." },
+                    { id: "C", en: "Testing the child repeatedly.", te: "పిల్లవాడిని పదే పదే పరీక్షించడం." },
+                    { id: "D", en: "Ignoring the child's mistakes.", te: "పిల్లవాడి తప్పులను విస్మరించడం." }
+                ],
+                answer: "B",
+                hint_en: "Like the temporary structure used when building a house.", hint_te: "ఇల్లు కట్టేటప్పుడు వాడే తాత్కాలిక చెక్కల నిర్మాణం లాంటిది.",
+                exp_en: "Scaffolding is a teaching method that helps students learn more by working with a teacher or a more advanced student to achieve their learning goals.",
+                exp_te: "సొంతంగా సమస్యను సాధించలేని విద్యార్థికి, ఉపాధ్యాయుడు లేదా ఇతరులు ఆ సమస్య పూర్తయ్యే వరకు ఇచ్చే తాత్కాలిక సహాయాన్ని స్కాఫోల్డింగ్ (మరకట్టుట) అంటారు."
+            },
+            {
+                id: 6,
+                q_en: "According to Kohlberg, moral development during the 'Conventional Level' is heavily influenced by:",
+                q_te: "కోల్బర్గ్ ప్రకారం, 'సాంప్రదాయక స్థాయిలో' (Conventional Level) నైతిక వికాసం దేని ద్వారా ఎక్కువగా ప్రభావితమవుతుంది?",
+                options: [
+                    { id: "A", en: "Fear of physical punishment.", te: "శారీరక శిక్ష పట్ల భయం." },
+                    { id: "B", en: "Desire to gain social approval and maintain social order.", te: "సామాజిక ఆమోదం పొందాలనే కోరిక మరియు సామాజిక క్రమాన్ని నిర్వహించడం." },
+                    { id: "C", en: "Internalized universal ethical principles.", te: "అంతర్గతీకరించబడిన సార్వత్రిక నైతిక సూత్రాలు." },
+                    { id: "D", en: "Expectation of physical rewards.", te: "భౌతిక బహుమతుల నిరీక్షణ." }
+                ],
+                answer: "B",
+                hint_en: "What will society or others think of me?", hint_te: "సమాజం లేదా ఇతరులు ఏమనుకుంటారు అనే ఆలోచన.",
+                exp_en: "The Conventional Level (Stages 3 & 4) is characterized by an acceptance of social rules concerning right and wrong to gain approval or maintain order.",
+                exp_te: "సాంప్రదాయక స్థాయిలో పిల్లలు ఇతరుల మెప్పు కోసం (మంచి బాలుడు/బాలిక) లేదా సమాజంలోని నియమాలు పాటించడం తమ బాధ్యత అని నైతికంగా ప్రవర్తిస్తారు."
+            },
+            {
+                id: 7,
+                q_en: "Which of the following is NOT a core feature of 'Inclusive Education'?",
+                q_te: "ఈ క్రింది వాటిలో 'సమ్మిళిత విద్య' (Inclusive Education) యొక్క ప్రధాన లక్షణం కానిది ఏది?",
+                options: [
+                    { id: "A", en: "Acceptance of all learners regardless of their abilities.", te: "సామర్థ్యాలతో సంబంధం లేకుండా అభ్యాసకులందరినీ అంగీకరించడం." },
+                    { id: "B", en: "Providing special, separate schools for children with disabilities.", te: "వికలాంగ పిల్లల కోసం ప్రత్యేకమైన, వేర్వేరు పాఠశాలలను అందించడం." },
+                    { id: "C", en: "Adapting the curriculum to meet diverse needs.", te: "విభిన్న అవసరాలను తీర్చడానికి విద్యాప్రణాళికను మార్చుకోవడం." },
+                    { id: "D", en: "Fostering empathy and social integration.", te: "సహానుభూతి మరియు సామాజిక ఏకీకరణను పెంపొందించడం." }
+                ],
+                answer: "B",
+                hint_en: "Inclusion means learning together, not apart.", hint_te: "కలిసి చదవడం, విడిగా కాదు.",
+                exp_en: "Inclusive education opposes segregation. It advocates that all children, with or without disabilities, should learn together in regular mainstream schools.",
+                exp_te: "వికలాంగులకు ప్రత్యేక పాఠశాలలు ఏర్పాటు చేయడం అనేది ప్రత్యేక విద్య (Special Education). అందరినీ ఒకే పాఠశాలలో చేర్చడమే సమ్మిళిత విద్య (Inclusive Education)."
+            },
+            {
+                id: 8,
+                q_en: "A child who has an exceptional vocabulary, loves reading, and easily memorizes poems demonstrates high:",
+                q_te: "అసాధారణమైన పదజాలం కలిగి, చదవడాన్ని ఇష్టపడే మరియు పద్యాలను సులభంగా గుర్తుంచుకునే పిల్లవాడు దేనిని అధికంగా ప్రదర్శిస్తాడు?",
+                options: [
+                    { id: "A", en: "Spatial Intelligence", te: "ప్రాదేశిక ప్రజ్ఞ" },
+                    { id: "B", en: "Linguistic Intelligence", te: "భాషా ప్రజ్ఞ (Linguistic Intelligence)" },
+                    { id: "C", en: "Kinesthetic Intelligence", te: "గతిసంవేదన ప్రజ్ఞ" },
+                    { id: "D", en: "Interpersonal Intelligence", te: "వ్యక్త్యంతర ప్రజ్ఞ" }
+                ],
+                answer: "B",
+                hint_en: "Related to words and language.", hint_te: "పదాలు మరియు భాషకు సంబంధించినది.",
+                exp_en: "According to Howard Gardner, linguistic intelligence involves the ability to understand and use spoken and written language effectively.",
+                exp_te: "గార్డనర్ బహుళ ప్రజ్ఞా సిద్ధాంతం ప్రకారం, భాషపై పట్టు, కవిత్వం, ఉపన్యాసం ఇవ్వగల నైపుణ్యాలు ఉన్నవారిలో 'భాషా ప్రజ్ఞ' ఎక్కువగా ఉంటుంది."
+            },
+            {
+                id: 9,
+                q_en: "The continuous pairing of a neutral stimulus (bell) with an unconditioned stimulus (food) to produce a conditioned response is the basis of:",
+                q_te: "నిబంధిత ప్రతిస్పందనను ఉత్పత్తి చేయడానికి తటస్థ ఉద్దీపనను (గంట), నిర్నిబంధిత ఉద్దీపనతో (ఆహారం) నిరంతరం జతచేసే ప్రక్రియ దేనికి ఆధారం?",
+                options: [
+                    { id: "A", en: "Operant Conditioning", te: "కార్యసాధక నిబంధనం" },
+                    { id: "B", en: "Classical Conditioning", te: "శాస్త్రీయ నిబంధనం (Classical Conditioning)" },
+                    { id: "C", en: "Social Learning Theory", te: "సామాజిక అభ్యసన సిద్ధాంతం" },
+                    { id: "D", en: "Insight Learning", te: "అంతర్దృష్టి అభ్యసనం" }
+                ],
+                answer: "B",
+                hint_en: "Pavlov's dog experiment.", hint_te: "పావ్లోవ్ కుక్క ప్రయోగం.",
+                exp_en: "Ivan Pavlov's classical conditioning is a learning process that occurs when two stimuli are repeatedly paired.",
+                exp_te: "సహజ ఉద్దీపనకు (ఆహారం) చూపే ప్రతిస్పందనను, అసహజ ఉద్దీపనకు (గంటకు) కూడా చూపేలా చేయడాన్ని ఇవాన్ పావ్లోవ్ 'శాస్త్రీయ నిబంధనం' అన్నారు."
+            },
+            {
+                id: 10,
+                q_en: "As per the NEP 2020, what does the foundational principle of 'Multidisciplinary Education' aim to achieve?",
+                q_te: "NEP 2020 ప్రకారం, 'బహుళ విద్యా విభాగాలు' (Multidisciplinary Education) అనే పునాది సూత్రం దేనిని సాధించాలని లక్ష్యంగా పెట్టుకుంది?",
+                options: [
+                    { id: "A", en: "Strict separation of arts, science, and commerce streams.", te: "ఆర్ట్స్, సైన్స్ మరియు కామర్స్ విభాగాల ఖచ్చితమైన విభజన." },
+                    { id: "B", en: "Eliminating rigid boundaries between different subjects and streams.", te: "వివిధ సబ్జెక్టులు మరియు విభాగాల మధ్య ఉన్న కఠినమైన సరిహద్దులను తొలగించడం." },
+                    { id: "C", en: "Teaching multiple languages simultaneously.", te: "ఏకకాలంలో బహుళ భాషలను బోధించడం." },
+                    { id: "D", en: "Increasing the number of exams.", te: "పరీక్షల సంఖ్యను పెంచడం." }
+                ],
+                answer: "B",
+                hint_en: "Allowing students to choose subjects across different fields.", hint_te: "విభిన్న రంగాల్లోని సబ్జెక్టులను ఎంచుకోవడానికి విద్యార్థులను అనుమతించడం.",
+                exp_en: "NEP 2020 promotes multidisciplinary education to remove rigid silos between arts, sciences, curricular, and extracurricular activities.",
+                exp_te: "గతంలో సైన్స్ చదివే విద్యార్థికి ఆర్ట్స్ తీసుకునే అవకాశం ఉండేది కాదు. ఈ కఠినమైన సరిహద్దులను తొలగించి, ఇష్టమైన సబ్జెక్టులను కలిపి చదువుకునే అవకాశాన్ని NEP 2020 కల్పించింది."
+            },
+            {
+                id: 11,
+                q_en: "A student feels anxious about an upcoming math test. To reduce the anxiety, the student decides to study systematically for 2 hours every day. This coping mechanism is an example of:",
+                q_te: "రాబోయే గణిత పరీక్ష గురించి ఒక విద్యార్థి ఆందోళన చెందుతున్నాడు. ఆందోళనను తగ్గించడానికి, విద్యార్థి ప్రతిరోజూ 2 గంటల పాటు క్రమపద్ధతిలో చదవాలని నిర్ణయించుకున్నాడు. ఈ కోపింగ్ మెకానిజం (నిర్వహణ యంత్రాంగం) దేనికి ఉదాహరణ?",
+                options: [
+                    { id: "A", en: "Emotion-focused coping", te: "భావోద్వేగ-కేంద్రీకృత నిర్వహణ" },
+                    { id: "B", en: "Problem-focused coping", te: "సమస్య-కేంద్రీకృత నిర్వహణ (Problem-focused coping)" },
+                    { id: "C", en: "Avoidance", te: "తప్పించుకోవడం" },
+                    { id: "D", en: "Denial", te: "నిరాకరణ" }
+                ],
+                answer: "B",
+                hint_en: "Tackling the root cause of the stress directly.", hint_te: "ఒత్తిడికి గల మూలకారణాన్ని నేరుగా పరిష్కరించడం.",
+                exp_en: "Problem-focused coping targets the causes of stress in practical ways, taking direct action to solve the problem (e.g., studying to avoid failure).",
+                exp_te: "భయం లేదా ఒత్తిడి నుండి తప్పించుకోకుండా, ఆ సమస్యను ధైర్యంగా ఎదుర్కొని పరిష్కారం (క్రమం తప్పకుండా చదవడం) వెతకడాన్ని సమస్య-కేంద్రీకృత విధానం అంటారు."
+            },
+            {
+                id: 12,
+                q_en: "According to the RTE Act 2009, private unaided schools are mandated to reserve what percentage of seats for children belonging to weaker sections and disadvantaged groups?",
+                q_te: "RTE చట్టం 2009 ప్రకారం, ప్రైవేట్ అన్‌ఎయిడెడ్ పాఠశాలలు బలహీన వర్గాలు మరియు వెనుకబడిన వర్గాలకు చెందిన పిల్లలకు ఎంత శాతం సీట్లు కేటాయించాలి?",
+                options: [
+                    { id: "A", en: "10%", te: "10%" },
+                    { id: "B", en: "15%", te: "15%" },
+                    { id: "C", en: "25%", te: "25%" },
+                    { id: "D", en: "33%", te: "33%" }
+                ],
+                answer: "C",
+                hint_en: "One-fourth of the total strength.", hint_te: "మొత్తం సీట్లలో పావు వంతు.",
+                exp_en: "Section 12(1)(c) of the RTE Act mandates a 25% reservation of seats for disadvantaged groups in private unaided schools at the entry level.",
+                exp_te: "RTE చట్టం సెక్షన్ 12 ప్రకారం, అన్ని ప్రైవేట్ పాఠశాలల్లో ఒకటో తరగతి ప్రవేశాలలో పేద మరియు వెనుకబడిన పిల్లలకు 25 శాతం సీట్లను ఉచితంగా కేటాయించాలి."
+            },
+            {
+                id: 13,
+                q_en: "A teacher writes comments like 'Good effort, but try to use more descriptive words' on a student's essay draft. This is a classic example of:",
+                q_te: "ఉపాధ్యాయురాలు విద్యార్థి రాసిన వ్యాసంపై 'మంచి ప్రయత్నం, కానీ మరింత వివరణాత్మక పదాలను ఉపయోగించడానికి ప్రయత్నించండి' వంటి వ్యాఖ్యలను రాస్తుంది. ఇది దేనికి ఉదాహరణ?",
+                options: [
+                    { id: "A", en: "Summative Evaluation", te: "సంగ్రహణాత్మక మూల్యాంకనం" },
+                    { id: "B", en: "Formative Assessment / Feedback", te: "నిర్మాణాత్మక మూల్యాంకనం / ఫీడ్‌బ్యాక్" },
+                    { id: "C", en: "Norm-referenced Assessment", te: "నార్మ్-రిఫరెన్స్డ్ మూల్యాంకనం" },
+                    { id: "D", en: "Placement Assessment", te: "స్థాన నిర్ధారణ మూల్యాంకనం" }
+                ],
+                answer: "B",
+                hint_en: "Assessment meant to improve current learning.", hint_te: "ప్రస్తుత అభ్యసనాన్ని మెరుగుపరచడానికి ఉద్దేశించిన మూల్యాంకనం.",
+                exp_en: "Providing constructive feedback during the learning process to help the student improve is the core of Formative Assessment.",
+                exp_te: "విద్యార్థి చేసిన పనిలో లోపాన్ని చెప్పి, అది ఎలా మెరుగుపరుచుకోవాలో సలహా (ఫీడ్ బ్యాక్) ఇవ్వడం నిర్మాణాత్మక (Formative) మూల్యాంకనంలో భాగం."
+            },
+            {
+                id: 14,
+                q_en: "Which of the following principles highlights that physical development starts from the center of the body and moves towards the extremities (hands/fingers)?",
+                q_te: "శారీరక వికాసం శరీరం మధ్యభాగం నుండి ప్రారంభమై వెలుపలి భాగాలకు (చేతులు/వేళ్లు) కదులుతుందని ఈ క్రింది ఏ సూత్రం తెలియజేస్తుంది?",
+                options: [
+                    { id: "A", en: "Cephalocaudal Principle", te: "శిరోపాదాభిముఖ సూత్రం" },
+                    { id: "B", en: "Proximodistal Principle", te: "సమీప దూరస్థ సూత్రం (Proximodistal Principle)" },
+                    { id: "C", en: "Principle of Continuity", te: "నిరంతర వికాస సూత్రం" },
+                    { id: "D", en: "Principle of Interrelation", te: "పరస్పర సంబంధ సూత్రం" }
+                ],
+                answer: "B",
+                hint_en: "From the trunk outward.", hint_te: "శరీర మొండెం నుండి బయటికి.",
+                exp_en: "The proximodistal trend is the prenatal growth from 5 months to birth when the fetus grows from the inside of the body outwards.",
+                exp_te: "వికాసం ముందుగా వెన్నుపాము వద్ద (మధ్యభాగంలో) మొదలై చేతులు, ఆ తర్వాత వేళ్ల (బయటి) వైపుకు విస్తరించడాన్ని సమీప దూరస్థ వికాసం అంటారు."
+            },
+            {
+                id: 15,
+                q_en: "A child constantly struggles with reading fluently, often reversing letters (like 'b' and 'd') and skipping words. The child most likely has:",
+                q_te: "ఒక పిల్లవాడు నిరంతరం అనర్గళంగా చదవడానికి కష్టపడతాడు, తరచుగా అక్షరాలను ('b' మరియు 'd' లాగా) తారుమారు చేస్తాడు మరియు పదాలను వదిలేస్తాడు. ఆ పిల్లవాడికి ఏముండే అవకాశం ఉంది?",
+                options: [
+                    { id: "A", en: "Dysgraphia", te: "డిస్గ్రాఫియా" },
+                    { id: "B", en: "Dyslexia", te: "డిస్లెక్సియా (Dyslexia)" },
+                    { id: "C", en: "Dyspraxia", te: "డిస్ప్రాక్సియా" },
+                    { id: "D", en: "Aphasia", te: "అఫాసియా" }
+                ],
+                answer: "B",
+                hint_en: "A reading disability.", hint_te: "పఠన సంబంధిత వైకల్యం.",
+                exp_en: "Dyslexia is a learning disorder that involves difficulty reading due to problems identifying speech sounds and learning how they relate to letters and words.",
+                exp_te: "అక్షరాలను తారుమారుగా చదవడం, పదాలను కలపలేకపోవడం వంటి పఠన లోపాలను (Reading disorders) 'డిస్లెక్సియా' అంటారు."
+            },
+            {
+                id: 16,
+                q_en: "According to Edward Thorndike, if an action is followed by a satisfying or pleasant consequence, it is likely to be repeated. This is known as the Law of:",
+                q_te: "ఎడ్వర్డ్ థోర్న్‌డైక్ ప్రకారం, ఒక చర్య తర్వాత సంతృప్తికరమైన లేదా ఆహ్లాదకరమైన పరిణామం ఏర్పడితే, ఆ చర్య పునరావృతమయ్యే అవకాశం ఉంది. దీనిని ఏ నియమం అంటారు?",
+                options: [
+                    { id: "A", en: "Readiness", te: "సంసిద్ధత" },
+                    { id: "B", en: "Exercise", te: "అభ్యాస" },
+                    { id: "C", en: "Effect", te: "ఫలిత నియమం (Law of Effect)" },
+                    { id: "D", en: "Contiguity", te: "సామీప్యత" }
+                ],
+                answer: "C",
+                hint_en: "The outcome determines future behavior.", hint_te: "వచ్చిన ఫలితం భవిష్యత్ ప్రవర్తనను నిర్ణయిస్తుంది.",
+                exp_en: "Thorndike's Law of Effect states that responses that produce a satisfying effect in a particular situation become more likely to occur again in that situation.",
+                exp_te: "మనం చేసిన పనికి మంచి ఫలితం (బహుమతి/ఆనందం) వస్తే ఆ పనిని మళ్ళీ మళ్ళీ చేస్తాం. దీనినే థోర్న్‌డైక్ 'ఫలిత నియమం' అన్నారు."
+            },
+            {
+                id: 17,
+                q_en: "A student does not know the answer to a multiple-choice question but eliminates the obvious wrong answers to guess the correct one. Which cognitive skill is being used?",
+                q_te: "ఒక విద్యార్థికి బహుళైచ్ఛిక ప్రశ్నకు సమాధానం తెలియదు, కానీ సరైనదాన్ని ఊహించడానికి స్పష్టమైన తప్పు సమాధానాలను తొలగిస్తాడు. ఇక్కడ ఏ సంజ్ఞానాత్మక నైపుణ్యం ఉపయోగించబడుతోంది?",
+                options: [
+                    { id: "A", en: "Rote Memory", te: "బట్టీ స్మృతి" },
+                    { id: "B", en: "Logical Reasoning / Analytical Thinking", te: "తార్కిక / విశ్లేషణాత్మక ఆలోచన" },
+                    { id: "C", en: "Classical Conditioning", te: "శాస్త్రీయ నిబంధనం" },
+                    { id: "D", en: "Creativity", te: "సృజనాత్మకత" }
+                ],
+                answer: "B",
+                hint_en: "Using logic to reach a conclusion.", hint_te: "ఒక నిర్ధారణకు రావడానికి లాజిక్ ని ఉపయోగించడం.",
+                exp_en: "Eliminating incorrect options requires evaluating the given information logically to deduce the most probable correct answer (Analytical thinking).",
+                exp_te: "ఇచ్చిన ఆప్షన్లలో ఏది ఎందుకు తప్పు అని విశ్లేషించి సరైన సమాధానాన్ని రాబట్టడాన్ని 'తార్కిక లేదా విశ్లేషణాత్మక ఆలోచన' అంటారు."
+            },
+            {
+                id: 18,
+                q_en: "Which assessment is specifically designed to compare a student's performance against the performance of a larger group (like a national average)?",
+                q_te: "పెద్ద సమూహం యొక్క పనితీరుతో (జాతీయ సగటు లాగా) విద్యార్థి పనితీరును పోల్చడానికి ప్రత్యేకంగా రూపొందించబడిన మూల్యాంకనం ఏది?",
+                options: [
+                    { id: "A", en: "Criterion-Referenced Assessment", te: "ప్రమాణ-ఆధారిత మూల్యాంకనం" },
+                    { id: "B", en: "Norm-Referenced Assessment", te: "నార్మ్-రిఫరెన్స్డ్ మూల్యాంకనం (Norm-Referenced Assessment)" },
+                    { id: "C", en: "Formative Assessment", te: "నిర్మాణాత్మక మూల్యాంకనం" },
+                    { id: "D", en: "Diagnostic Assessment", te: "లోప నిర్ధారణ మూల్యాంకనం" }
+                ],
+                answer: "B",
+                hint_en: "Comparing a student to the 'norm' or average.", hint_te: "సగటు స్కోరుతో లేదా ఇతరులతో పోల్చడం.",
+                exp_en: "Norm-referenced tests are designed to compare and rank test takers in relation to one another (e.g., Percentile ranks).",
+                exp_te: "ఒక విద్యార్థి మార్కులను లేదా ర్యాంకును ఇతర విద్యార్థుల (సమూహం) మార్కులతో పోల్చి చెప్పే విధానాన్ని నార్మ్-రిఫరెన్స్డ్ మూల్యాంకనం అంటారు."
+            },
+            {
+                id: 19,
+                q_en: "In the 'Five E's' constructivist learning cycle, what is the first step?",
+                q_te: "నిర్మాణాత్మక అభ్యసన వలయం 'ఫైవ్ E' (5 E's) లో, మొదటి దశ ఏమిటి?",
+                options: [
+                    { id: "A", en: "Explore", te: "అన్వేషించడం" },
+                    { id: "B", en: "Explain", te: "వివరించడం" },
+                    { id: "C", en: "Engage", te: "నిమగ్నం చేయడం (Engage)" },
+                    { id: "D", en: "Evaluate", te: "మూల్యాంకనం చేయడం" }
+                ],
+                answer: "C",
+                hint_en: "Getting the students interested and hooked.", hint_te: "విద్యార్థులలో ఆసక్తిని రేకెత్తించి పాఠంలోకి తీసుకురావడం.",
+                exp_en: "The 5E model phases are: Engage, Explore, Explain, Elaborate, and Evaluate. 'Engage' is the first phase to capture students' interest.",
+                exp_te: "కన్‌స్ట్రక్టివిస్ట్ 5E మోడల్‌లో 1. Engage (నిమగ్నం చేయడం), 2. Explore, 3. Explain, 4. Elaborate, 5. Evaluate ఉంటాయి."
+            },
+            {
+                id: 20,
+                q_en: "A primary school teacher strictly avoids giving rewards or punishments, instead encouraging students to find joy in learning new concepts. The teacher is promoting:",
+                q_te: "ప్రాథమిక పాఠశాల ఉపాధ్యాయుడు బహుమతులు లేదా శిక్షలు ఇవ్వడాన్ని ఖచ్చితంగా నివారించి, దానికి బదులుగా కొత్త భావనలను నేర్చుకోవడంలో ఆనందాన్ని పొందాలని విద్యార్థులను ప్రోత్సహిస్తాడు. ఉపాధ్యాయుడు దేనిని ప్రోత్సహిస్తున్నాడు?",
+                options: [
+                    { id: "A", en: "Extrinsic Motivation", te: "బాహ్య ప్రేరణ" },
+                    { id: "B", en: "Intrinsic Motivation", te: "అంతర్గత ప్రేరణ (Intrinsic Motivation)" },
+                    { id: "C", en: "Operant Conditioning", te: "కార్యసాధక నిబంధనం" },
+                    { id: "D", en: "Rote Learning", te: "బట్టీ అభ్యసనం" }
+                ],
+                answer: "B",
+                hint_en: "Motivation that comes from within.", hint_te: "లోపలి నుండి వచ్చే ఆసక్తి.",
+                exp_en: "Intrinsic motivation refers to behavior that is driven by internal rewards, meaning the behavior itself is naturally satisfying to the student.",
+                exp_te: "బహుమతులు (బాహ్య ప్రేరణ) లేకుండా, కేవలం నేర్చుకోవాలనే తపనతో, దాని ద్వారా వచ్చే ఆత్మసంతృప్తితో చదవడాన్ని 'అంతర్గత ప్రేరణ' అంటారు."
+            },
+            {
+                id: 21,
+                q_en: "The term 'Mental Age' was first introduced by which psychologist?",
+                q_te: "'మానసిక వయస్సు' (Mental Age) అనే పదాన్ని మొదట ఏ మనోవిజ్ఞాన శాస్త్రవేత్త ప్రవేశపెట్టారు?",
+                options: [
+                    { id: "A", en: "Lewis Terman", te: "లూయిస్ టెర్మన్" },
+                    { id: "B", en: "Alfred Binet", te: "ఆల్ఫ్రెడ్ బినే (Alfred Binet)" },
+                    { id: "C", en: "William Stern", te: "విలియం స్టెర్న్" },
+                    { id: "D", en: "David Wechsler", te: "డేవిడ్ వెచ్స్లర్" }
+                ],
+                answer: "B",
+                hint_en: "The creator of the first practical intelligence test.", hint_te: "మొదటి ప్రజ్ఞా పరీక్షను సృష్టించిన ఫ్రెంచ్ శాస్త్రవేత్త.",
+                exp_en: "Alfred Binet introduced the concept of mental age in 1908 as a measure of intelligence based on the average abilities of children of a certain age group.",
+                exp_te: "ఆల్ఫ్రెడ్ బినే ప్రజ్ఞను కొలవడానికి మొదటిసారిగా 1908లో 'మానసిక వయస్సు' అనే భావనను ప్రవేశపెట్టారు. (IQ ఫార్ములాను విలియం స్టెర్న్ ప్రతిపాదించారు)."
+            },
+            {
+                id: 22,
+                q_en: "In a progressive educational setup inspired by John Dewey, the role of education is primarily to:",
+                q_te: "జాన్ డ్యూయీ స్ఫూర్తితో కూడిన ప్రగతిశీల (Progressive) విద్యా విధానంలో, విద్య యొక్క ప్రధాన పాత్ర ఏమిటి?",
+                options: [
+                    { id: "A", en: "Prepare students for immediate employment.", te: "తక్షణ ఉపాధి కోసం విద్యార్థులను సిద్ధం చేయడం." },
+                    { id: "B", en: "Prepare students to pass standardized tests.", te: "ప్రామాణిక పరీక్షలలో ఉత్తీర్ణత సాధించడానికి విద్యార్థులను సిద్ధం చేయడం." },
+                    { id: "C", en: "Help students develop critical thinking and problem-solving skills for real life.", te: "నిజ జీవితం కోసం విమర్శనాత్మక ఆలోచన మరియు సమస్య పరిష్కార నైపుణ్యాలను పెంపొందించుకోవడంలో సహాయపడటం." },
+                    { id: "D", en: "Force strict discipline and obedience.", te: "కఠినమైన క్రమశిక్షణ మరియు విధేయతను బలవంతం చేయడం." }
+                ],
+                answer: "C",
+                hint_en: "Education is a process of living, not a preparation for future living.", hint_te: "విద్య అనేది జీవించే ప్రక్రియ, రేపటి జీవితం కోసం తయారీ కాదు.",
+                exp_en: "John Dewey believed that education should be experiential, child-centered, and focused on developing critical thinkers capable of democratic participation.",
+                exp_te: "ప్రగతిశీల విద్య ఎల్లప్పుడూ విద్యార్థికి ప్రాధాన్యత ఇస్తుంది. వారిలో వాస్తవిక ఆలోచనలు, సమస్య పరిష్కార నైపుణ్యాలను పెంపొందించడమే దీని లక్ష్యం."
+            },
+            {
+                id: 23,
+                q_en: "A child remembers his ATM pin code easily by linking the digits to the birth years of his favorite historical figures. This process is called:",
+                q_te: "ఒక పిల్లవాడు తన ATM పిన్ కోడ్ అంకెలను తనకిష్టమైన చారిత్రక వ్యక్తుల పుట్టిన సంవత్సరాలకు లింక్ చేయడం ద్వారా సులభంగా గుర్తుంచుకుంటాడు. ఈ ప్రక్రియను ఏమంటారు?",
+                options: [
+                    { id: "A", en: "Elaborative Rehearsal", te: "వివరణాత్మక రిహార్సల్ / విస్తృత అభ్యాసం (Elaborative Rehearsal)" },
+                    { id: "B", en: "Maintenance Rehearsal", te: "నిర్వహణ రిహార్సల్" },
+                    { id: "C", en: "Rote Memory", te: "బట్టీ స్మృతి" },
+                    { id: "D", en: "Retroactive Interference", te: "తిరోగమన అవరోధం" }
+                ],
+                answer: "A",
+                hint_en: "Connecting new information to existing meaningful knowledge.", hint_te: "కొత్త సమాచారాన్ని ఇప్పటికే ఉన్న జ్ఞానానికి అర్థవంతంగా కనెక్ట్ చేయడం.",
+                exp_en: "Elaborative rehearsal involves connecting new information to existing knowledge, making it more meaningful and easier to transfer to long-term memory.",
+                exp_te: "అర్థం లేని సమాచారాన్ని (పిన్ కోడ్), మనకు బాగా తెలిసిన అర్థవంతమైన విషయానికి (పుట్టిన తేదీలు) లింక్ చేసుకుని గుర్తుంచుకోవడాన్ని విస్తృత అభ్యాసం (Elaborative Rehearsal) అంటారు."
+            },
+            {
+                id: 24,
+                q_en: "When a person forgets older information because newly learned information interferes with it, this is called:",
+                q_te: "కొత్తగా నేర్చుకున్న సమాచారం అడ్డుపడటం వల్ల ఒక వ్యక్తి పాత సమాచారాన్ని మరచిపోయినప్పుడు, దీనిని ఏమంటారు?",
+                options: [
+                    { id: "A", en: "Proactive Interference", te: "పురోగమన అవరోధం" },
+                    { id: "B", en: "Retroactive Interference", te: "తిరోగమన అవరోధం (Retroactive Interference)" },
+                    { id: "C", en: "Decay", te: "క్షీణత" },
+                    { id: "D", en: "Repression", te: "దమనం" }
+                ],
+                answer: "B",
+                hint_en: "New learning acts backwards.", hint_te: "కొత్త విషయాలు పాత వాటిని మర్చిపోయేలా చేయడం.",
+                exp_en: "Retroactive interference occurs when newly learned information disrupts the recall of older information.",
+                exp_te: "కొత్తగా నేర్చుకున్న విషయం, పాతగా నేర్చుకున్న విషయాన్ని గుర్తుకు రాకుండా అడ్డుపడటాన్ని 'తిరోగమన అవరోధం' (Retroactive interference) అంటారు."
+            },
+            {
+                id: 25,
+                q_en: "A 4th-grade teacher gives a 'smilie' badge every time the class maintains silence for 15 minutes. This is an application of:",
+                q_te: "4వ తరగతి ఉపాధ్యాయురాలు తరగతి 15 నిమిషాల పాటు నిశ్శబ్దాన్ని పాటించిన ప్రతిసారీ 'స్మైలీ' బ్యాడ్జ్ ఇస్తుంది. ఇది దేని అప్లికేషన్?",
+                options: [
+                    { id: "A", en: "Classical Conditioning", te: "శాస్త్రీయ నిబంధనం" },
+                    { id: "B", en: "Token Economy (Operant Conditioning)", te: "టోకెన్ ఎకానమీ (కార్యసాధక నిబంధనం)" },
+                    { id: "C", en: "Social Learning Theory", te: "సామాజిక అభ్యసన సిద్ధాంతం" },
+                    { id: "D", en: "Gestalt Theory", te: "గెస్టాల్ట్ సిద్ధాంతం" }
+                ],
+                answer: "B",
+                hint_en: "Giving small symbols as rewards for good behavior.", hint_te: "మంచి ప్రవర్తనకు బహుమతిగా చిన్న టోకెన్లు ఇవ్వడం.",
+                exp_en: "A token economy is a behavior modification system based on Skinner's Operant Conditioning where tokens (smilies) are given as positive reinforcement.",
+                exp_te: "స్కిన్నర్ సిద్ధాంతం ఆధారంగా, పిల్లల ప్రవర్తనను దారిలో పెట్టడానికి ప్రతి మంచి పనికి ఒక బహుమతి (టోకెన్/స్మైలీ) ఇవ్వడాన్ని టోకెన్ ఎకానమీ అంటారు."
+            },
+            {
+                id: 26,
+                q_en: "What is a 'Sociogram' primarily used to identify in a classroom setting?",
+                q_te: "తరగతి గది అమరికలో 'సోషియోగ్రామ్' (Sociogram) ను ప్రాథమికంగా దేనిని గుర్తించడానికి ఉపయోగిస్తారు?",
+                options: [
+                    { id: "A", en: "Academic achievements of students", te: "విద్యార్థుల విద్యా సాధనలు" },
+                    { id: "B", en: "Social relationships, popular students, and isolated students", te: "సామాజిక సంబంధాలు, జనాదరణ పొందిన (లీడర్) విద్యార్థులు మరియు ఏకాకులు (Isolated)" },
+                    { id: "C", en: "IQ levels of the class", te: "తరగతి యొక్క ప్రజ్ఞా (IQ) స్థాయిలు" },
+                    { id: "D", en: "Physical health of the students", te: "విద్యార్థుల శారీరక ఆరోగ్యం" }
+                ],
+                answer: "B",
+                hint_en: "A map of friendships and social dynamics.", hint_te: "స్నేహాలు మరియు సామాజిక సంబంధాల మ్యాప్.",
+                exp_en: "A sociogram is a graphical representation of social links that a person has. It is used to identify peer group dynamics, leaders, and isolates.",
+                exp_te: "జాకబ్ మొరెనో రూపొందించిన ఈ విధానం ద్వారా తరగతిలో అందరికీ ఇష్టమైన నాయకుడు ఎవరు, ఎవరూ ఇష్టపడని ఏకాకి ఎవరు అనే సాంఘిక సంబంధాలను గుర్తిస్తారు."
+            },
+            {
+                id: 27,
+                q_en: "A child constantly exhibits severe challenges with verbal and non-verbal communication, repetitive behaviors, and struggles to make eye contact. This is highly indicative of:",
+                q_te: "ఒక పిల్లవాడు నిరంతరం శాబ్దిక మరియు అశాబ్దిక కమ్యూనికేషన్‌లో తీవ్రమైన సవాళ్లను ప్రదర్శిస్తాడు, ఒకే పనిని పదేపదే చేస్తాడు మరియు కంటికి కన్ను కలపడానికి (eye contact) కష్టపడతాడు. ఇది దేనిని సూచిస్తుంది?",
+                options: [
+                    { id: "A", en: "Dyslexia", te: "డిస్లెక్సియా" },
+                    { id: "B", en: "Autism Spectrum Disorder (ASD)", te: "ఆటిజం స్పెక్ట్రమ్ డిజార్డర్ (ASD)" },
+                    { id: "C", en: "ADHD", te: "ADHD" },
+                    { id: "D", en: "Dyscalculia", te: "డిస్కాలిక్యులియా" }
+                ],
+                answer: "B",
+                hint_en: "A developmental disorder affecting social skills.", hint_te: "సామాజిక సంబంధాలను దెబ్బతీసే వికాస లోపం.",
+                exp_en: "Autism (ASD) is characterized by difficulties in social interaction, communication challenges, and restricted, repetitive behaviors.",
+                exp_te: "ఆటిజం ఉన్న పిల్లలు ఇతరులతో సులభంగా కలవలేరు. మాట్లాడటానికి ఇబ్బంది పడతారు. కళ్ళలోకి చూసి మాట్లాడలేరు. ఒకే పనిని పదే పదే (Repetitive behaviors) చేస్తూ ఉంటారు."
+            },
+            {
+                id: 28,
+                q_en: "According to NCF 2005, 'Learning without burden' implies:",
+                q_te: "NCF 2005 ప్రకారం, 'భారం లేని అభ్యసనం' (Learning without burden) అనగా ఏమిటి?",
+                options: [
+                    { id: "A", en: "Removing all exams from the school system.", te: "పాఠశాల వ్యవస్థ నుండి అన్ని పరీక్షలను తొలగించడం." },
+                    { id: "B", en: "Reducing the heavy load of school bags and making learning a joyful experience connected to real life.", te: "స్కూల్ బ్యాగ్‌ల బరువును తగ్గించడం మరియు అభ్యసనాన్ని నిజ జీవితానికి ముడిపడిన ఆనందదాయక అనుభవంగా మార్చడం." },
+                    { id: "C", en: "Allowing students to leave school whenever they want.", te: "విద్యార్థులు ఎప్పుడు కావాలంటే అప్పుడు పాఠశాల నుండి వెళ్ళడానికి అనుమతించడం." },
+                    { id: "D", en: "Providing all answers to the students.", te: "విద్యార్థులకు అన్ని సమాధానాలు అందించడం." }
+                ],
+                answer: "B",
+                hint_en: "The Yashpal Committee report focus.", hint_te: "యశ్ పాల్ కమిటీ రిపోర్ట్ యొక్క ప్రధాన అంశం.",
+                exp_en: "NCF 2005, based on the Yashpal Committee report 'Learning without Burden', focuses on reducing physical and psychological stress on children by making education child-centered and joyful.",
+                exp_te: "ప్రొఫెసర్ యశ్ పాల్ కమిటీ సూచనల మేరకు NCF 2005 రూపొందించబడింది. పుస్తకాల బరువు, బట్టీ పట్టే విధానం తగ్గించి విద్యను ఆనందదాయకం చేయడమే దీని లక్ష్యం."
+            },
+            {
+                id: 29,
+                q_en: "If a teacher groups students of varying abilities (high, average, and low achievers) together to work on a shared task, this strategy is called:",
+                q_te: "విభిన్న సామర్థ్యాలు ఉన్న విద్యార్థులను (అధిక, సగటు మరియు తక్కువ సాధకులు) ఒకే గ్రూపుగా చేర్చి ఉమ్మడి పనిని అప్పగిస్తే, ఈ వ్యూహాన్ని ఏమంటారు?",
+                options: [
+                    { id: "A", en: "Homogeneous Grouping", te: "సజాతీయ సమూహం (Homogeneous)" },
+                    { id: "B", en: "Heterogeneous Grouping / Cooperative Learning", te: "విజాతీయ సమూహం (Heterogeneous) / సహకార అభ్యసనం" },
+                    { id: "C", en: "Competitive Learning", te: "పోటీ అభ్యసనం" },
+                    { id: "D", en: "Individualized Instruction", te: "వ్యక్తిగత బోధన" }
+                ],
+                answer: "B",
+                hint_en: "Grouping different types of students together.", hint_te: "భిన్నమైన వ్యక్తులను కలపడం.",
+                exp_en: "Heterogeneous grouping involves mixing students of different ability levels so they can help each other and learn collaboratively.",
+                exp_te: "ఒకే స్థాయి పిల్లలు ఉంటే సజాతీయ సమూహం. అన్ని స్థాయిల పిల్లలు (చదివేవారు, చదవనివారు) ఒకే గ్రూపులో ఉంటే దానిని విజాతీయ (Heterogeneous) సమూహం అంటారు."
+            },
+            {
+                id: 30,
+                q_en: "Which psychological approach views the mind as a complex 'information-processing system' akin to a computer?",
+                q_te: "మనస్సును కంప్యూటర్ వలె సంక్లిష్టమైన 'సమాచార-ప్రక్రియ వ్యవస్థ' (Information-processing system) గా ఏ మనోవిజ్ఞాన విధానం చూస్తుంది?",
+                options: [
+                    { id: "A", en: "Behaviorism", te: "ప్రవర్తనావాదం" },
+                    { id: "B", en: "Cognitive Psychology", te: "సంజ్ఞానాత్మక మనోవిజ్ఞాన శాస్త్రం (Cognitive Psychology)" },
+                    { id: "C", en: "Humanistic Psychology", te: "మానవతావాద మనోవిజ్ఞాన శాస్త్రం" },
+                    { id: "D", en: "Psychoanalysis", te: "మనోవిశ్లేషణ" }
+                ],
+                answer: "B",
+                hint_en: "Focuses on mental processes like memory, thinking, and problem-solving.", hint_te: "స్మృతి, ఆలోచన వంటి మానసిక ప్రక్రియలపై దృష్టి పెడుతుంది.",
+                exp_en: "Cognitive psychology views the brain as an information processor, focusing on how people encode, store, process, and retrieve information.",
+                exp_te: "సంజ్ఞానాత్మక వాదం ప్రకారం, మనిషి మెదడు ఒక కంప్యూటర్ లాగా సమాచారాన్ని సేకరించి (Input), విశ్లేషించి (Process), దాచుకుంటుంది (Memory)."
+            }
+        ];
+
+        const quizContainer = document.getElementById("quiz-container");
+
+        function loadQuestions() {
+            questionsData.forEach((q, index) => {
+                let optionsHTML = '';
+                q.options.forEach(opt => {
+                    optionsHTML += `
+                    <li>
+                        <label>
+                            <input type="radio" name="q${q.id}" value="${opt.id}">
+                            <b>${opt.id}.</b> ${opt.en} <br>
+                            <span style="color:#E64A19; font-size: 14px; margin-left: 25px;">${opt.te}</span>
+                        </label>
+                    </li>
+                `;
+                });
+
+                const questionHTML = `
+                <div class="question-card" id="card-${q.id}">
+                    <div class="question-text">
+                        <div class="lang-en">Q${index + 1}. ${q.q_en}</div>
+                        <div class="lang-te">ప్ర${index + 1}. ${q.q_te}</div>
+                    </div>
+                    <ul class="options">
+                        ${optionsHTML}
+                    </ul>
+                    <div class="btn-group">
+                        <button class="btn-hint" onclick="showHint(${q.id})">💡 Hint</button>
+                        <button class="btn-check" onclick="checkAnswer(${q.id}, '${q.answer}')">✅ Check Answer</button>
+                    </div>
+                    <div id="feedback-${q.id}" class="feedback-box">
+                        <strong id="result-msg-${q.id}"></strong>
+                        <div class="explanation">
+                            <b style="color:#3F51B5;">Explanation:</b> ${q.exp_en} <br><br>
+                            <b style="color:#D84315;">వివరణ:</b> ${q.exp_te}
+                        </div>
+                    </div>
+                </div>
+            `;
+                quizContainer.innerHTML += questionHTML;
+            });
+        }
+
+        const hintModal = document.getElementById("hintModal");
+        function showHint(id) {
+            const q = questionsData.find(item => item.id === id);
+            document.getElementById("hintTextEn").innerText = q.hint_en;
+            document.getElementById("hintTextTe").innerText = q.hint_te;
+            hintModal.style.display = "block";
+        }
+        function closeHint() { hintModal.style.display = "none"; }
+        window.onclick = function (event) {
+            if (event.target == hintModal) { hintModal.style.display = "none"; }
+        }
+
+        let cdpUserAnswers = {};
+
+        function checkAnswer(id, correctAnswer) {
+            const selectedOption = document.querySelector(`input[name="q${id}"]:checked`);
+            const feedbackBox = document.getElementById(`feedback-${id}`);
+            const resultMsg = document.getElementById(`result-msg-${id}`);
+
+            if (!selectedOption) {
+                alert("Please select an option first! / దయచేసి ముందుగా ఒక ఆప్షన్ ఎంచుకోండి!");
+                return;
+            }
+
+            feedbackBox.style.display = "block";
+            const isCorrect = (selectedOption.value === correctAnswer);
+            if (isCorrect) {
+                feedbackBox.className = "feedback-box correct";
+                resultMsg.innerText = "🎉 Correct Answer! / సరైన సమాధానం!";
+            } else {
+                feedbackBox.className = "feedback-box incorrect";
+                resultMsg.innerText = `❌ Incorrect. The correct answer is '${correctAnswer}'. / తప్పు సమాధానం. సరైన ఆన్సర్ '${correctAnswer}'.`;
+            }
+
+            cdpUserAnswers[id] = isCorrect;
+            updateCdpScore();
+        }
+
+        function updateCdpScore() {
+            const total = questionsData.length;
+            const attempted = Object.keys(cdpUserAnswers).length;
+            let correct = 0;
+            Object.values(cdpUserAnswers).forEach(val => { if (val) correct++; });
+            const wrong = attempted - correct;
+
+            document.getElementById('cdp-attempted').textContent = `${attempted}/${total}`;
+            document.getElementById('cdp-correct').textContent = correct;
+            document.getElementById('cdp-wrong').textContent = wrong;
+            document.getElementById('cdp-score').textContent = `${correct} / ${total}`;
+
+            localStorage.setItem('tet_cdp_score', JSON.stringify({
+                correct: correct,
+                attempted: attempted,
+                total: total
+            }));
+        }
+
+        window.onload = function() {
+            loadQuestions();
+            updateCdpScore();
+        };
+
+    </script>
+
+</body>
+
+</html>

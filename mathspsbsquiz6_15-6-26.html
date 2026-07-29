@@ -1,0 +1,1447 @@
+<!DOCTYPE html>
+<html lang="te">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>APTET 2026 – GRAND TEST - 23 | SURESHMATHSMATERIAL</title>
+  <style>
+    :root {
+      --navy: #0d2b5e;
+      --gold: #c8a84b;
+      --sky: #e8f0fb;
+      --green: #1a7a4a;
+      --red: #b52020;
+      --light: #f0f4fa;
+      --border: #c5d0e0;
+      --text: #1a1a2e;
+      --orange: #d4600a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--light);
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--navy), #1a4080);
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    .hdr-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .hdr-title .org {
+      font-size: 10px;
+      color: var(--gold);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .hdr-title .exam {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .hdr-title .sub {
+      font-size: 11px;
+      color: #aac4ee;
+    }
+
+    .hdr-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .score-box,
+    .timer-box {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 8px;
+      padding: 5px 11px;
+      text-align: center;
+    }
+
+    .score-num {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .timer-num {
+      font-size: 19px;
+      font-weight: 800;
+      font-family: monospace;
+      color: #7fffb0;
+      letter-spacing: 1px;
+    }
+
+    .timer-num.warn {
+      color: #ffcc00;
+      animation: pulse 1s infinite;
+    }
+
+    .timer-num.over {
+      color: #ff6b6b;
+      animation: pulse 0.5s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.4;
+      }
+    }
+
+    .score-lbl,
+    .timer-lbl {
+      font-size: 10px;
+      color: #aac4ee;
+    }
+
+    .timer-ctrl {
+      display: flex;
+      gap: 5px;
+      margin-top: 3px;
+      justify-content: center;
+    }
+
+    .tbtn {
+      padding: 3px 8px;
+      border: none;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tbtn-start {
+      background: #2ecc71;
+      color: #fff;
+    }
+
+    .tbtn-pause {
+      background: #f39c12;
+      color: #fff;
+    }
+
+    .tbtn-reset {
+      background: #e74c3c;
+      color: #fff;
+    }
+
+    .filter-bar {
+      background: #fff;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      overflow-x: auto;
+      padding: 0 12px;
+      position: sticky;
+      top: 80px;
+      z-index: 90;
+    }
+
+    .filter-bar::-webkit-scrollbar {
+      height: 0;
+    }
+
+    .tab {
+      flex-shrink: 0;
+      padding: 9px 14px;
+      border: none;
+      background: none;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #666;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      margin-bottom: -2px;
+    }
+
+    .tab.active {
+      color: var(--navy);
+      border-bottom-color: var(--gold);
+    }
+
+    .print-bar {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 14px;
+      flex-wrap: wrap;
+    }
+
+    .print-bar span {
+      font-size: 12px;
+      color: #555;
+      font-weight: 600;
+    }
+
+    .pbtn {
+      padding: 7px 16px;
+      border: none;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pbtn-student {
+      background: #1155cc;
+      color: #fff;
+    }
+
+    .pbtn-teacher {
+      background: #1a7a4a;
+      color: #fff;
+    }
+
+    .prog-wrap {
+      padding: 8px 14px 4px;
+    }
+
+    .prog-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #666;
+      margin-bottom: 3px;
+    }
+
+    .prog-bar {
+      height: 5px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy), var(--gold));
+      border-radius: 3px;
+      transition: width 0.4s;
+    }
+
+    .summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin: 6px 12px 4px;
+      padding: 10px 14px;
+      max-width: 820px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .sum-item {
+      text-align: center;
+    }
+
+    .sum-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .sum-lbl {
+      font-size: 10px;
+      color: #999;
+    }
+
+    .sum-div {
+      width: 1px;
+      height: 32px;
+      background: var(--border);
+    }
+
+    .reset-btn {
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: none;
+      background: #eee;
+      color: #555;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sec-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 18px 0 8px;
+      padding: 7px 12px;
+      color: #fff;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .sec-badge {
+      background: var(--gold);
+      color: var(--navy);
+      border-radius: 4px;
+      padding: 1px 7px;
+      font-size: 11px;
+    }
+
+    .q-wrap {
+      padding: 0 12px 16px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .q-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .q-card.correct {
+      border-color: var(--green);
+    }
+
+    .q-card.wrong {
+      border-color: var(--red);
+    }
+
+    .diff-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 10px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .diff-hard {
+      background: #fde8e8;
+      color: #b52020;
+    }
+
+    .diff-med {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .diff-easy {
+      background: #d4f4e2;
+      color: #1a7a4a;
+    }
+
+    .q-head {
+      padding: 12px 14px 10px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .q-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--sky);
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .q-body {
+      flex: 1;
+    }
+
+    .q-en {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1155cc;
+      line-height: 1.55;
+      margin-bottom: 5px;
+    }
+
+    .q-te {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--orange);
+      line-height: 1.6;
+    }
+
+    .opts {
+      padding: 0 12px 10px 50px;
+    }
+
+    .opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 9px 12px;
+      margin-bottom: 7px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .opt:hover:not(:disabled) {
+      background: var(--sky);
+      border-color: #4a7fc1;
+    }
+
+    .opt-en {
+      font-size: 13px;
+      font-weight: 600;
+      color: #1a1a2e;
+    }
+
+    .opt-te {
+      font-size: 12.5px;
+      color: var(--orange);
+      margin-top: 2px;
+    }
+
+    .opt.sel-correct {
+      background: #d4f4e2;
+      border-color: var(--green);
+    }
+
+    .opt.sel-correct .opt-en {
+      color: var(--green);
+    }
+
+    .opt.sel-wrong {
+      background: #fde8e8;
+      border-color: var(--red);
+    }
+
+    .opt.sel-wrong .opt-en {
+      color: var(--red);
+    }
+
+    .opt.show-correct {
+      background: #d4f4e2;
+      border-color: var(--green);
+    }
+
+    .opt:disabled {
+      cursor: default;
+    }
+
+    .hint-box,
+    .ans-box {
+      display: none;
+      margin: 0 12px 8px 50px;
+      border-radius: 7px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+
+    .hint-box {
+      background: #fffbea;
+      border: 1px solid #f0d060;
+      color: #6b5000;
+    }
+
+    .ans-box {
+      background: #eaf7ef;
+      border: 1px solid #8ecfaa;
+      color: #1a5c33;
+    }
+
+    .hint-box.on,
+    .ans-box.on {
+      display: block;
+    }
+
+    .q-btns {
+      display: flex;
+      gap: 10px;
+      padding: 0 12px 12px 50px;
+    }
+
+    .btn-hint {
+      flex: 1;
+      padding: 9px;
+      border: none;
+      border-radius: 8px;
+      background: #f5a623;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-check {
+      flex: 1;
+      padding: 9px;
+      border: none;
+      border-radius: 8px;
+      background: #2ecc71;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-hint.active,
+    .btn-check.active {
+      background: #888;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #aac4ee;
+      text-align: center;
+      padding: 14px;
+      font-size: 12px;
+      line-height: 1.8;
+      margin-top: 10px;
+    }
+
+    footer strong {
+      color: var(--gold);
+      font-size: 13px;
+    }
+
+    .print-header {
+      display: none;
+      text-align: center;
+      margin-bottom: 16px;
+      border-bottom: 2px solid #333;
+      padding-bottom: 10px;
+    }
+
+    .print-header h2 {
+      font-size: 16pt;
+    }
+
+    .print-header p {
+      font-size: 11pt;
+      color: #333;
+    }
+
+    @media print {
+
+      header,
+      .filter-bar,
+      .print-bar,
+      .prog-wrap,
+      .summary,
+      .q-btns,
+      .hint-box,
+      .timer-ctrl {
+        display: none !important;
+      }
+
+      body {
+        background: #fff;
+        font-size: 12pt;
+      }
+
+      .q-card {
+        border: 1px solid #ccc;
+        margin-bottom: 10px;
+        page-break-inside: avoid;
+        box-shadow: none;
+      }
+
+      .q-card.correct,
+      .q-card.wrong {
+        border-color: #ccc !important;
+      }
+
+      .opt {
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        padding: 5px 8px;
+        margin-bottom: 4px;
+      }
+
+      .opt.show-correct,
+      .opt.sel-correct,
+      .opt.sel-wrong {
+        background: #fff !important;
+        border-color: #ccc !important;
+      }
+
+      .opt-en {
+        color: #000 !important;
+      }
+
+      .opt-te {
+        color: #444 !important;
+      }
+
+      .q-en {
+        color: #000 !important;
+      }
+
+      .q-te {
+        color: #555 !important;
+      }
+
+      .sec-label {
+        background: #333 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .print-header {
+        display: block !important;
+      }
+
+      .ans-box {
+        display: none !important;
+      }
+    }
+
+    @media print {
+      .print-mode-teacher .opt.show-correct {
+        background: #d4f4e2 !important;
+        border-color: #1a7a4a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .print-mode-teacher .opt.show-correct .opt-en {
+        color: #1a5c33 !important;
+      }
+
+      .print-mode-teacher .ans-box {
+        display: block !important;
+        background: #eaf7ef !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+
+    @media(max-width:480px) {
+
+      .opts,
+      .q-btns,
+      .hint-box,
+      .ans-box {
+        padding-left: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body id="mainBody">
+  <div class="print-header" id="printHeader">
+    <h2 id="printTitle">APTET 2026 – Paper II(A) | GRAND TEST-23</h2>
+    <p id="printSubtitle">SURESHMATHSMATERIAL| Mathematics · Physical Science · Biological Science</p>
+    <p style="font-size:10pt;margin-top:4px;" id="printMeta"></p>
+  </div>
+  <header>
+    <div class="hdr-left">
+      <a href="index.html" style="text-decoration:none; display:inline-flex; align-items:center; gap:5px; background:var(--gold); color:var(--navy); padding:6px 14px; border-radius:20px; font-weight:700; font-size:14px; margin-right:6px; transition:0.2s;">🏠 Home</a>
+      <div class="logo">SMM</div>
+      <div class="hdr-title">
+        <div class="org">SURESHMATHSMATERIAL</div>
+        <div class="exam">APTET 2026 – Paper II(A) | Grand Test -23</div>
+        <div class="sub">Maths · Physical Science · Biological Science</div>
+      </div>
+    </div>
+    <div class="hdr-right">
+      <div class="timer-box">
+        <div class="timer-num" id="timerDsp">00:00</div>
+        <div class="timer-lbl">Timer (60 min)</div>
+        <div class="timer-ctrl">
+          <button class="tbtn tbtn-start" id="btnStart" onclick="startTimer()">▶ Start</button>
+          <button class="tbtn tbtn-pause" id="btnPause" onclick="pauseTimer()" style="display:none">⏸ Pause</button>
+          <button class="tbtn tbtn-reset" onclick="resetTimer()">↺ Reset</button>
+        </div>
+      </div>
+      <div class="score-box">
+        <div class="score-num" id="scoreDsp">0/60</div>
+        <div class="score-lbl">Score</div>
+      </div>
+    </div>
+  </header>
+  <div class="filter-bar">
+    <button class="tab active" onclick="filter('all')">All (60)</button>
+    <button class="tab" onclick="filter('maths')">గణితం (20)</button>
+    <button class="tab" onclick="filter('physics')">భౌతికం (20)</button>
+    <button class="tab" onclick="filter('biology')">జీవం (20)</button>
+  </div>
+  <div class="print-bar">
+    <span>🖨️ Print:</span>
+    <button class="pbtn pbtn-student" onclick="printMode('student')">📄 Student Copy</button>
+    <button class="pbtn pbtn-teacher" onclick="printMode('teacher')">📋 Teacher Copy (With Answers)</button>
+  </div>
+  <div class="prog-wrap">
+    <div class="prog-row"><span id="progTxt">0 / 60 answered</span><span id="progPct">0%</span></div>
+    <div class="prog-bar">
+      <div class="prog-fill" id="progFill" style="width:0%"></div>
+    </div>
+  </div>
+  <div class="summary">
+    <div class="sum-item">
+      <div class="sum-num" id="sAns">0</div>
+      <div class="sum-lbl">Answered</div>
+    </div>
+    <div class="sum-div"></div>
+    <div class="sum-item">
+      <div class="sum-num" style="color:var(--green)" id="sCorr">0</div>
+      <div class="sum-lbl">Correct</div>
+    </div>
+    <div class="sum-div"></div>
+    <div class="sum-item">
+      <div class="sum-num" style="color:var(--red)" id="sWrong">0</div>
+      <div class="sum-lbl">Wrong</div>
+    </div>
+    <div class="sum-div"></div>
+    <div class="sum-item">
+      <div class="sum-num" style="color:#999" id="sPend">60</div>
+      <div class="sum-lbl">Pending</div>
+    </div>
+    <div class="sum-div"></div>
+    <button class="reset-btn" onclick="resetAll()">🔄 Reset</button>
+  </div>
+  <div class="q-wrap" id="qWrap"></div>
+  <footer>
+    <strong>K. Muneeswara Reddy</strong><br>
+    SA (Maths) | ZPHS Gundeligunta | Tirupati Dist.
+  </footer>
+  <script>
+    // TIMER
+    let timerSec = 0, timerInterval = null, timerRunning = false;
+    function startTimer() { if (timerRunning) return; timerRunning = true; document.getElementById('btnStart').style.display = 'none'; document.getElementById('btnPause').style.display = 'inline-block'; timerInterval = setInterval(() => { timerSec++; updateTimerDisplay(); }, 1000); }
+    function pauseTimer() { clearInterval(timerInterval); timerRunning = false; document.getElementById('btnStart').style.display = 'inline-block'; document.getElementById('btnPause').style.display = 'none'; }
+    function resetTimer() { clearInterval(timerInterval); timerRunning = false; timerSec = 0; updateTimerDisplay(); document.getElementById('btnStart').style.display = 'inline-block'; document.getElementById('btnPause').style.display = 'none'; }
+    function updateTimerDisplay() {
+      const m = Math.floor(timerSec / 60), s = timerSec % 60;
+      const d = document.getElementById('timerDsp');
+      d.textContent = (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+      d.className = 'timer-num';
+      if (timerSec >= 3300) d.classList.add('warn');
+      if (timerSec >= 3600) { d.classList.add('over'); d.classList.remove('warn'); pauseTimer(); alert('⏰ 60 నిమిషాలు పూర్తయ్యాయి! Time is up!'); }
+    }
+    // PRINT
+    function printMode(mode) {
+      const body = document.getElementById('mainBody');
+      body.classList.remove('print-mode-student', 'print-mode-teacher');
+      body.classList.add('print-mode-' + mode);
+      const t = document.getElementById('printTitle'), m = document.getElementById('printMeta');
+      if (mode === 'student') { t.textContent = 'APTET 2026 – Paper II(A) | Day 6 — Student Copy'; m.textContent = 'Name: ________________________  Date: ____________  Score: _____ / 60'; }
+      else {
+        t.textContent = 'APTET 2026 – Paper II(A) | Day 6 — Teacher Answer Key'; m.textContent = 'K. Muneeswara Reddy | SA (Maths) | ZPHS Gundeligunta | Tirupati Dist.';
+        document.querySelectorAll('.q-card').forEach((card, i) => {
+          card.querySelectorAll('.opt').forEach(o => o.classList.remove('show-correct'));
+          const opts = card.querySelectorAll('.opt');
+          if (opts[Q[i]?.ans]) opts[Q[i].ans].classList.add('show-correct');
+          const ab = card.querySelector('.ans-box'); if (ab) ab.classList.add('on');
+        });
+      }
+      document.getElementById('printHeader').style.display = 'block';
+      setTimeout(() => { window.print(); setTimeout(() => { body.classList.remove('print-mode-student', 'print-mode-teacher'); document.getElementById('printHeader').style.display = 'none'; buildQ(); }, 1000); }, 300);
+    }
+
+    const Q = [
+      // ===== MATHEMATICS (1-20) =====
+      {
+        sec: 'maths', secEn: 'Mathematics', secTe: 'గణితం', diff: 'med',
+        en: '1. Which of the following is the correct expansion of (a−b)³?',
+        te: '1. (a−b)³ యొక్క విస్తరణ?',
+        opts: [{ en: 'A. a³−b³−3ab(a−b)', te: 'a³−b³−3ab(a−b)' }, { en: 'B. a³−3a²b+3ab²−b³', te: 'a³−3a²b+3ab²−b³' }, { en: 'C. a³+b³−3ab', te: 'a³+b³−3ab' }, { en: 'D. a³−b³+3ab', te: 'a³−b³+3ab' }],
+        ans: 1, hint: '(a−b)³ = a³−3a²b+3ab²−b³ (standard identity)',
+        exp: '(a−b)³ = a³−3a²b+3ab²−b³. సమాధానం B'
+      },
+
+      {
+        sec: 'maths', diff: 'hard',
+        en: '2. The sum of a two-digit number and the number obtained by reversing its digits is 110. The difference is 18. Find the number.',
+        te: '2. రెండు అంకెల సంఖ్య మరియు దాని అంకెలు తిరగేస్తే వచ్చే సంఖ్యల మొత్తం 110, వ్యత్యాసం 18. ఆ సంఖ్య?',
+        opts: [{ en: 'A. 64', te: '64' }, { en: 'B. 73', te: '73' }, { en: 'C. 82', te: '82' }, { en: 'D. 46', te: '46' }],
+        ans: 0, hint: 'Let number=10x+y; (10x+y)+(10y+x)=110 → x+y=10; |x−y|=2 → x=6,y=4',
+        exp: 'x+y=10, x−y=2 → x=6,y=4 → Number=64. సమాధానం A'
+      },
+
+      {
+        sec: 'maths', diff: 'hard',
+        en: '3. If the roots of x²−px+q=0 differ by 2, find p² in terms of q.',
+        te: '3. x²−px+q=0 మూలాల వ్యత్యాసం 2 అయిన p² విలువ q తో?',
+        opts: [{ en: 'A. 4q+4', te: '4q+4' }, { en: 'B. 4q−4', te: '4q−4' }, { en: 'C. q+4', te: 'q+4' }, { en: 'D. 4(q+1)', te: '4(q+1)' }],
+        ans: 3, hint: 'α+β=p, αβ=q; (α−β)²=(α+β)²−4αβ=p²−4q=4',
+        exp: 'p²−4q=4 → p²=4q+4=4(q+1). సమాధానం D'
+      },
+
+      {
+        sec: 'maths', diff: 'hard',
+        en: '4. A cylinder and a cone have equal base and height. Ratio of their curved surface areas if slant height of cone = l and radius = r?',
+        te: '4. స్తూపం మరియు శంఖువుకు సమాన ఆధారం r, ఎత్తు h. వంపు ఉపరితల వైశాల్యాల నిష్పత్తి (శంఖువు వాలు ఎత్తు l)?',
+        opts: [{ en: 'A. h : l', te: 'h : l' }, { en: 'B. l : h', te: 'l : h' }, { en: 'C. 2h : l', te: '2h : l' }, { en: 'D. h : 2l', te: 'h : 2l' }],
+        ans: 2, hint: 'CSA cylinder=2πrh; CSA cone=πrl; ratio=2h:l',
+        exp: '2πrh : πrl = 2h : l. సమాధానం C'
+      },
+
+      {
+        sec: 'maths', diff: 'hard',
+        en: '5. Find the value of: sin²30° + cos²60° + tan²45°',
+        te: '5. sin²30° + cos²60° + tan²45° విలువ?',
+        opts: [{ en: 'A. 1.5', te: '1.5' }, { en: 'B. 2', te: '2' }, { en: 'C. 1', te: '1' }, { en: 'D. 2.5', te: '2.5' }],
+        ans: 1, hint: 'sin30°=1/2; cos60°=1/2; tan45°=1',
+        exp: '(1/2)²+(1/2)²+1²=1/4+1/4+1=3/2+... wait: 0.25+0.25+1=1.5. సమాధానం A'
+      },
+
+      {
+        sec: 'maths', diff: 'hard',
+        en: '6. In triangle ABC, angle B = 90°, AB = 6 cm, BC = 8 cm. Find sin A.',
+        te: '6. త్రిభుజం ABC లో కోణం B = 90°, AB = 6 సెం., BC = 8 సెం. sin A విలువ?',
+        opts: [{ en: 'A. 3/5', te: '3/5' }, { en: 'B. 4/5', te: '4/5' }, { en: 'C. 3/4', te: '3/4' }, { en: 'D. 5/6', te: '5/6' }],
+        ans: 1, hint: 'AC=√(AB²+BC²)=10; sinA=opposite/hypotenuse=BC/AC',
+        exp: 'AC=√(36+64)=10; sinA=BC/AC=8/10=4/5. సమాధానం B'
+      },
+
+      {
+        sec: 'maths', diff: 'hard',
+        en: '7. If the sum of first 10 terms of an AP is 155 and first term is 2, find common difference.',
+        te: '7. AP మొదటి 10 పదాల మొత్తం 155, మొదటి పదం 2 అయిన సామాన్య భేదం?',
+        opts: [{ en: 'A. 2', te: '2' }, { en: 'B. 3', te: '3' }, { en: 'C. 4', te: '4' }, { en: 'D. 5', te: '5' }],
+        ans: 1, hint: 'Sₙ=n/2[2a+(n−1)d]; 155=5[4+9d]',
+        exp: '31=4+9d → 9d=27 → d=3. సమాధానం B'
+      },
+
+      {
+        sec: 'maths', diff: 'hard',
+        en: '8. Water flows into a tank 6m×5m×4m at 2 m³/min. Time to fill?',
+        te: '8. 6మీ.×5మీ.×4మీ. నీటి తొట్టెలో నిమిషానికి 2 m³ నీరు పోస్తే నిండే సమయం?',
+        opts: [{ en: 'A. 30 min', te: '30 నిమి.' }, { en: 'B. 40 min', te: '40 నిమి.' }, { en: 'C. 60 min', te: '60 నిమి.' }, { en: 'D. 50 min', te: '50 నిమి.' }],
+        ans: 2, hint: 'Volume=6×5×4=120 m³; Time=120/2',
+        exp: 'Time=120/2=60 minutes. సమాధానం C'
+      },
+
+      {
+        sec: 'maths', diff: 'hard',
+        en: '9. A man sells 2 items at ₹990 each: one at 10% profit, one at 10% loss. Net result?',
+        te: '9. ₹990 చొప్పున రెండు వస్తువులు అమ్మాడు: ఒకదానిలో 10% లాభం, మరొకదానిలో 10% నష్టం. మొత్తం ఫలితం?',
+        opts: [{ en: 'A. No loss, no gain', te: 'నష్టమూ లాభమూ లేదు' }, { en: 'B. 1% profit', te: '1% లాభం' }, { en: 'C. 1% loss', te: '1% నష్టం' }, { en: 'D. 2% loss', te: '2% నష్టం' }],
+        ans: 2, hint: 'When SP same & %, always loss = (%)²/100 = 100/100 = 1%',
+        exp: 'Standard result: loss% = (common %)²/100 = 100/100 = 1%. సమాధానం C'
+      },
+
+      {
+        sec: 'maths', diff: 'hard',
+        en: '10. Find the centroid of triangle with vertices A(2,4), B(6,2), C(4,6).',
+        te: '10. A(2,4), B(6,2), C(4,6) శీర్షాలు కలిగిన త్రిభుజం గురుత్వ కేంద్రం?',
+        opts: [{ en: 'A. (4,4)', te: '(4,4)' }, { en: 'B. (3,4)', te: '(3,4)' }, { en: 'C. (4,3)', te: '(4,3)' }, { en: 'D. (5,4)', te: '(5,4)' }],
+        ans: 0, hint: 'Centroid = ((x₁+x₂+x₃)/3, (y₁+y₂+y₃)/3)',
+        exp: '((2+6+4)/3,(4+2+6)/3)=(12/3,12/3)=(4,4). సమాధానం A'
+      },
+
+      {
+        sec: 'maths', diff: 'med',
+        en: '11. Which term of the AP 5, 8, 11, 14, ... is 68?',
+        te: '11. AP: 5, 8, 11, 14, ... లో 68 ఏ పదం?',
+        opts: [{ en: 'A. 20th', te: '20వ' }, { en: 'B. 21st', te: '21వ' }, { en: 'C. 22nd', te: '22వ' }, { en: 'D. 23rd', te: '23వ' }],
+        ans: 2, hint: 'aₙ=a+(n−1)d; 68=5+(n−1)3',
+        exp: '63=(n−1)×3 → n−1=21 → n=22. సమాధానం C'
+      },
+
+      {
+        sec: 'maths', diff: 'med',
+        en: '12. The product of two consecutive even numbers is 168. Find the numbers.',
+        te: '12. రెండు వరుస సరి సంఖ్యల లబ్ధం 168. ఆ సంఖ్యలు?',
+        opts: [{ en: 'A. 12 and 14', te: '12 మరియు 14' }, { en: 'B. 10 and 12', te: '10 మరియు 12' }, { en: 'C. 14 and 16', te: '14 మరియు 16' }, { en: 'D. 8 and 10', te: '8 మరియు 10' }],
+        ans: 0, hint: 'n(n+2)=168; try n=12: 12×14=168',
+        exp: '12×14=168. సమాధానం A'
+      },
+
+      {
+        sec: 'maths', diff: 'med',
+        en: '13. Area of an equilateral triangle with side 6 cm is:',
+        te: '13. 6 సెం. భుజం కలిగిన సమబాహు త్రిభుజం వైశాల్యం?',
+        opts: [{ en: 'A. 9√3 sq.cm', te: '9√3 చ.సెం.' }, { en: 'B. 12√3 sq.cm', te: '12√3 చ.సెం.' }, { en: 'C. 6√3 sq.cm', te: '6√3 చ.సెం.' }, { en: 'D. 18√3 sq.cm', te: '18√3 చ.సెం.' }],
+        ans: 0, hint: 'Area=(√3/4)a²; a=6',
+        exp: '(√3/4)×36=9√3 sq.cm. సమాధానం A'
+      },
+
+      {
+        sec: 'maths', diff: 'med',
+        en: '14. Convert 0.̄3 (0.333...) into a fraction.',
+        te: '14. 0.333... (0.3̄) ని భిన్నంగా రాయండి.',
+        opts: [{ en: 'A. 1/3', te: '1/3' }, { en: 'B. 3/10', te: '3/10' }, { en: 'C. 3/9', te: '3/9 (=1/3)' }, { en: 'D. Both A and C', te: 'A మరియు C రెండూ' }],
+        ans: 3, hint: 'Let x=0.333...; 10x=3.333...; 9x=3; x=1/3=3/9',
+        exp: '0.3̄ = 1/3 = 3/9. Both A and C are correct. సమాధానం D'
+      },
+
+      {
+        sec: 'maths', diff: 'med',
+        en: '15. The standard deviation measures:',
+        te: '15. ప్రమాణ విచలనం (Standard Deviation) ఏమి కొలుస్తుంది?',
+        opts: [{ en: 'A. Central tendency', te: 'కేంద్ర ధోరణి' }, { en: 'B. Spread/dispersion of data', te: 'గణాంకాల వ్యాప్తి' }, { en: 'C. Most frequent value', te: 'అత్యంత తరచుగా వచ్చే విలువ' }, { en: 'D. Middle value', te: 'మధ్య విలువ' }],
+        ans: 1, hint: 'SD = how far values deviate from mean on average',
+        exp: 'Standard Deviation measures the spread/dispersion of data from the mean. సమాధానం B'
+      },
+
+      {
+        sec: 'maths', diff: 'hard',
+        en: '16. In a circle of radius 5 cm, a chord is 6 cm long. Distance of chord from centre?',
+        te: '16. 5 సెం. వ్యాసార్థం వృత్తంలో 6 సెం. జ్యా (chord) ఉంది. కేంద్రం నుండి జ్యా దూరం?',
+        opts: [{ en: 'A. 3 cm', te: '3 సెం.' }, { en: 'B. 4 cm', te: '4 సెం.' }, { en: 'C. 5 cm', te: '5 సెం.' }, { en: 'D. 2 cm', te: '2 సెం.' }],
+        ans: 1, hint: 'Perpendicular from centre bisects chord; half chord=3; d²+3²=5²',
+        exp: 'd²=25−9=16 → d=4 cm. సమాధానం B'
+      },
+
+      {
+        sec: 'maths', diff: 'hard',
+        en: '17. If x = 3+2√2, find x + 1/x.',
+        te: '17. x = 3+2√2 అయిన x + 1/x విలువ?',
+        opts: [{ en: 'A. 6', te: '6' }, { en: 'B. 2√2', te: '2√2' }, { en: 'C. 4√2', te: '4√2' }, { en: 'D. 8', te: '8' }],
+        ans: 0, hint: '1/x = 1/(3+2√2); rationalize: multiply by (3−2√2)/(3−2√2)',
+        exp: '1/x=(3−2√2)/(9−8)=3−2√2; x+1/x=(3+2√2)+(3−2√2)=6. సమాధానం A'
+      },
+
+      {
+        sec: 'maths', diff: 'med',
+        en: '18. The angle in a semicircle is always:',
+        te: '18. అర్ధ వృత్తంలో కోణం ఎల్లప్పుడూ?',
+        opts: [{ en: 'A. 60°', te: '60°' }, { en: 'B. 90°', te: '90°' }, { en: 'C. 120°', te: '120°' }, { en: 'D. 45°', te: '45°' }],
+        ans: 1, hint: 'Thales theorem — angle subtended by diameter at circumference',
+        exp: 'Angle in a semicircle = 90° (Thales theorem). సమాధానం B'
+      },
+
+      {
+        sec: 'maths', diff: 'hard',
+        en: '19. A bag has 5 red, 3 blue, 2 green balls. Probability of NOT picking a blue ball?',
+        te: '19. సంచిలో 5 ఎరుపు, 3 నీలం, 2 ఆకుపచ్చ గోళాలు. నీలం కాని గోళం తీసే సంభావ్యత?',
+        opts: [{ en: 'A. 3/10', te: '3/10' }, { en: 'B. 7/10', te: '7/10' }, { en: 'C. 1/2', te: '1/2' }, { en: 'D. 4/5', te: '4/5' }],
+        ans: 1, hint: 'P(not blue)=1−P(blue)=1−3/10',
+        exp: 'P(not blue)=1−3/10=7/10. సమాధానం B'
+      },
+
+      {
+        sec: 'maths', diff: 'med',
+        en: '20. The value of (sin θ / cos θ) + (cos θ / sin θ) simplifies to:',
+        te: '20. (sin θ / cos θ) + (cos θ / sin θ) సరళీకరణ?',
+        opts: [{ en: 'A. 1', te: '1' }, { en: 'B. sin θ cos θ', te: 'sin θ cos θ' }, { en: 'C. 1/(sin θ cos θ)', te: '1/(sin θ cos θ)' }, { en: 'D. tan θ + cot θ', te: 'tan θ + cot θ' }],
+        ans: 2, hint: '= tan θ + cot θ = sin²θ/(sinθcosθ)+cos²θ/(sinθcosθ) = 1/(sinθcosθ)',
+        exp: '(sin²θ+cos²θ)/(sinθcosθ) = 1/(sinθcosθ). సమాధానం C'
+      },
+
+      // ===== PHYSICAL SCIENCE (21-40) =====
+      {
+        sec: 'physics', secEn: 'Physical Science', secTe: 'భౌతిక శాస్త్రం', diff: 'med',
+        en: '21. The SI unit of pressure is:',
+        te: '21. పీడనం (Pressure) యొక్క SI యూనిట్?',
+        opts: [{ en: 'A. Newton', te: 'న్యూటన్' }, { en: 'B. Pascal', te: 'పాస్కల్' }, { en: 'C. Joule', te: 'జూల్' }, { en: 'D. Watt', te: 'వాట్' }],
+        ans: 1, hint: 'P=F/A; 1 Pa = 1 N/m²',
+        exp: 'Pascal (Pa) = SI unit of pressure. 1 Pa = 1 N/m². సమాధానం B'
+      },
+
+      {
+        sec: 'physics', diff: 'med',
+        en: '22. A body of mass 2 kg is moving with velocity 3 m/s. Its kinetic energy is:',
+        te: '22. 2 కి.గ్రా. వస్తువు 3 m/s వేగంతో కదులుతోంది. దాని గతిశక్తి?',
+        opts: [{ en: 'A. 6 J', te: '6 J' }, { en: 'B. 9 J', te: '9 J' }, { en: 'C. 12 J', te: '12 J' }, { en: 'D. 18 J', te: '18 J' }],
+        ans: 1, hint: 'KE = ½mv²',
+        exp: 'KE=½×2×9=9 J. సమాధానం B'
+      },
+
+      {
+        sec: 'physics', diff: 'med',
+        en: '23. Which of the following has the highest specific heat capacity?',
+        te: '23. అత్యంత ఎక్కువ విశిష్ట ఉష్ణ సామర్థ్యం (Specific heat capacity) కలిగినది?',
+        opts: [{ en: 'A. Iron', te: 'ఇనుము' }, { en: 'B. Copper', te: 'రాగి' }, { en: 'C. Water', te: 'నీరు' }, { en: 'D. Aluminium', te: 'అల్యూమినియం' }],
+        ans: 2, hint: 'Water cools and heats slowly — why oceans moderate climate',
+        exp: 'Water has highest specific heat capacity (4200 J/kg°C). అందుకే సముద్ర తీరం వాతావరణం మితంగా ఉంటుంది. సమాధానం C'
+      },
+
+      {
+        sec: 'physics', diff: 'med',
+        en: '24. The process by which a gas changes directly to solid without becoming liquid is:',
+        te: '24. వాయువు ద్రవంగా మారకుండా నేరుగా ఘనపదార్థంగా మారే ప్రక్రియ?',
+        opts: [{ en: 'A. Evaporation', te: 'బాష్పీభవనం' }, { en: 'B. Condensation', te: 'సాంద్రీభవనం' }, { en: 'C. Sublimation', te: 'ఉత్పతనం' }, { en: 'D. Deposition', te: 'నిక్షేపణ (Deposition)' }],
+        ans: 3, hint: 'Reverse of sublimation — gas to solid directly',
+        exp: 'Deposition = gas → solid directly. e.g., frost formation. Sublimation = solid→gas. సమాధానం D'
+      },
+
+      {
+        sec: 'physics', diff: 'med',
+        en: '25. Light year is a unit of:',
+        te: '25. కాంతి సంవత్సరం (Light year) ఏది కొలవడానికి వాడే యూనిట్?',
+        opts: [{ en: 'A. Time', te: 'సమయం' }, { en: 'B. Speed', te: 'వేగం' }, { en: 'C. Distance', te: 'దూరం' }, { en: 'D. Energy', te: 'శక్తి' }],
+        ans: 2, hint: 'Distance light travels in one year = 9.46×10¹⁵ m',
+        exp: 'Light year = distance light travels in one year ≈ 9.46×10¹² km. Unit of distance. సమాధానం C'
+      },
+
+      {
+        sec: 'physics', diff: 'med',
+        en: '26. Fleming\'s Left Hand Rule is used to find the direction of:',
+        te: '26. ఫ్లెమింగ్ వామహస్త నియమం దేని దిశ కనుగొనడానికి వాడతారు?',
+        opts: [{ en: 'A. Magnetic field', te: 'అయస్కాంత క్షేత్రం' }, { en: 'B. Electric current', te: 'విద్యుత్ ప్రవాహం' }, { en: 'C. Force on current-carrying conductor', te: 'విద్యుత్ వాహక తీగపై బలం' }, { en: 'D. EMF induced', te: 'ప్రేరిత EMF' }],
+        ans: 2, hint: 'FBI rule — Fore finger=Field, Middle finger=Current, thumb=Force',
+        exp: "Fleming's Left Hand Rule: thumb=Force, index=Field, middle=Current. Used for motors. సమాధానం C"
+      },
+
+      {
+        sec: 'physics', diff: 'med',
+        en: '27. Which of the following is a good example of thermal insulator?',
+        te: '27. ఉష్ణ నిరోధకం (Thermal insulator) కి మంచి ఉదాహరణ?',
+        opts: [{ en: 'A. Copper', te: 'రాగి' }, { en: 'B. Silver', te: 'వెండి' }, { en: 'C. Wood', te: 'చెక్క' }, { en: 'D. Iron', te: 'ఇనుము' }],
+        ans: 2, hint: 'Insulators don\'t conduct heat well — non-metals generally',
+        exp: 'Wood is a poor conductor of heat — good thermal insulator. Metals are good conductors. సమాధానం C'
+      },
+
+      {
+        sec: 'physics', diff: 'med',
+        en: '28. The chemical formula of common salt is:',
+        te: '28. సాధారణ ఉప్పు యొక్క రసాయన సూత్రం?',
+        opts: [{ en: 'A. KCl', te: 'KCl' }, { en: 'B. NaCl', te: 'NaCl' }, { en: 'C. CaCl₂', te: 'CaCl₂' }, { en: 'D. MgCl₂', te: 'MgCl₂' }],
+        ans: 1, hint: 'Sodium Chloride — table salt',
+        exp: 'NaCl = Sodium Chloride = common/table salt. సమాధానం B'
+      },
+
+      {
+        sec: 'physics', diff: 'med',
+        en: '29. The energy stored in a stretched rubber band is:',
+        te: '29. సాగదీసిన రబ్బర్ బాండ్‌లో నిల్వ ఉండే శక్తి?',
+        opts: [{ en: 'A. Kinetic energy', te: 'గతిశక్తి' }, { en: 'B. Heat energy', te: 'ఉష్ణ శక్తి' }, { en: 'C. Elastic potential energy', te: 'స్థితిస్థాపక స్థితిశక్తి' }, { en: 'D. Chemical energy', te: 'రసాయన శక్తి' }],
+        ans: 2, hint: 'Deformed elastic object stores energy — type of potential energy',
+        exp: 'Elastic Potential Energy is stored in stretched/compressed elastic materials. సమాధానం C'
+      },
+
+      {
+        sec: 'physics', diff: 'med',
+        en: '30. Electrolysis of water produces gases in ratio (by volume):',
+        te: '30. నీటి విద్యుత్ విభజన (Electrolysis) లో వాయువులు ఉత్పన్నమయ్యే నిష్పత్తి (పరిమాణం)?',
+        opts: [{ en: 'A. H₂:O₂ = 1:2', te: 'H₂:O₂ = 1:2' }, { en: 'B. H₂:O₂ = 2:1', te: 'H₂:O₂ = 2:1' }, { en: 'C. H₂:O₂ = 1:1', te: 'H₂:O₂ = 1:1' }, { en: 'D. H₂:O₂ = 3:1', te: 'H₂:O₂ = 3:1' }],
+        ans: 1, hint: '2H₂O → 2H₂ + O₂; hydrogen twice as much',
+        exp: '2H₂O → 2H₂ + O₂; H₂:O₂ = 2:1 by volume. Hydrogen at cathode, oxygen at anode. సమాధానం B'
+      },
+
+      {
+        sec: 'physics', diff: 'med',
+        en: '31. The critical angle for glass-air interface (refractive index of glass = 1.5)?',
+        te: '31. గాజు-గాలి అంతర్మేల వద్ద విమర్శనాత్మక కోణం (n=1.5)?',
+        opts: [{ en: 'A. 30°', te: '30°' }, { en: 'B. 45°', te: '45°' }, { en: 'C. 42°', te: '42°' }, { en: 'D. 60°', te: '60°' }],
+        ans: 2, hint: 'sinC = 1/n = 1/1.5 = 2/3; C = sin⁻¹(2/3) ≈ 42°',
+        exp: 'sinC=2/3 → C≈42°. Light hits at >42° undergoes TIR in glass. సమాధానం C'
+      },
+
+      {
+        sec: 'physics', diff: 'med',
+        en: '32. Which element is used in nuclear reactors as fuel?',
+        te: '32. అణు రియాక్టర్లలో ఇంధనంగా వాడే మూలకం?',
+        opts: [{ en: 'A. Carbon', te: 'కార్బన్' }, { en: 'B. Uranium-235', te: 'యురేనియం-235' }, { en: 'C. Hydrogen', te: 'హైడ్రోజన్' }, { en: 'D. Iron', te: 'ఇనుము' }],
+        ans: 1, hint: 'Fissionable isotope — enriched for use in reactors',
+        exp: 'Uranium-235 (²³⁵U) undergoes fission in nuclear reactors to produce energy. సమాధానం B'
+      },
+
+      {
+        sec: 'physics', diff: 'med',
+        en: '33. Bleaching powder is produced by the action of Cl₂ on:',
+        te: '33. బ్లీచింగ్ పౌడర్ Cl₂ గ్యాస్ దేనిపై చర్య వల్ల తయారవుతుంది?',
+        opts: [{ en: 'A. NaOH', te: 'NaOH' }, { en: 'B. Ca(OH)₂ (slaked lime)', te: 'Ca(OH)₂ (ఆరిన సున్నం)' }, { en: 'C. CaCO₃', te: 'CaCO₃' }, { en: 'D. Mg(OH)₂', te: 'Mg(OH)₂' }],
+        ans: 1, hint: 'Ca(OH)₂ + Cl₂ → CaOCl₂ + H₂O',
+        exp: 'Cl₂ + Ca(OH)₂ → CaOCl₂ + H₂O; Bleaching powder = CaOCl₂. సమాధానం B'
+      },
+
+      {
+        sec: 'physics', diff: 'med',
+        en: '34. The velocity of electromagnetic waves in vacuum is:',
+        te: '34. శూన్యంలో విద్యుదయస్కాంత తరంగాల వేగం?',
+        opts: [{ en: 'A. 3×10⁶ m/s', te: '3×10⁶ m/s' }, { en: 'B. 3×10⁸ m/s', te: '3×10⁸ m/s' }, { en: 'C. 3×10¹⁰ m/s', te: '3×10¹⁰ m/s' }, { en: 'D. 3×10⁴ m/s', te: '3×10⁴ m/s' }],
+        ans: 1, hint: 'c = speed of light = 3×10⁸ m/s (all EM waves in vacuum)',
+        exp: 'All EM waves travel at c = 3×10⁸ m/s in vacuum (speed of light). సమాధానం B'
+      },
+
+      {
+        sec: 'physics', diff: 'med',
+        en: '35. Washing soda (Na₂CO₃) in water gives which type of solution?',
+        te: '35. నీటిలో వాషింగ్ సోడా (Na₂CO₃) ఏ రకమైన ద్రావణం ఇస్తుంది?',
+        opts: [{ en: 'A. Acidic', te: 'ఆమ్ల' }, { en: 'B. Neutral', te: 'తటస్థ' }, { en: 'C. Alkaline (basic)', te: 'క్షార' }, { en: 'D. Salt solution', te: 'లవణ ద్రావణం' }],
+        ans: 2, hint: 'Na₂CO₃ hydrolyzes to give OH⁻ ions',
+        exp: 'Na₂CO₃ solution is alkaline (basic) — pH > 7. Used in laundry. సమాధానం C'
+      },
+
+      {
+        sec: 'physics', diff: 'med',
+        en: '36. Which type of waves are sound waves?',
+        te: '36. శబ్ద తరంగాలు ఏ రకమైనవి?',
+        opts: [{ en: 'A. Transverse waves', te: 'తిర్యక్ తరంగాలు' }, { en: 'B. Longitudinal waves', te: 'అనుదైర్ఘ్య తరంగాలు' }, { en: 'C. Electromagnetic waves', te: 'విద్యుదయస్కాంత తరంగాలు' }, { en: 'D. Standing waves only', te: 'స్థాయి తరంగాలు మాత్రమే' }],
+        ans: 1, hint: 'Sound creates compressions and rarefactions in the medium',
+        exp: 'Sound waves are longitudinal (mechanical) — particles vibrate parallel to wave direction. సమాధానం B'
+      },
+
+      {
+        sec: 'physics', diff: 'med',
+        en: '37. What happens to resistance when temperature of a conductor increases?',
+        te: '37. వాహకం ఉష్ణోగ్రత పెరిగినప్పుడు నిరోధం (Resistance) ఏమవుతుంది?',
+        opts: [{ en: 'A. Decreases', te: 'తగ్గుతుంది' }, { en: 'B. Increases', te: 'పెరుగుతుంది' }, { en: 'C. Remains same', te: 'మారదు' }, { en: 'D. Becomes zero', te: 'సున్నా అవుతుంది' }],
+        ans: 1, hint: 'More thermal vibration → more collisions → more resistance',
+        exp: 'In metals, resistance increases with temperature due to increased lattice vibrations. సమాధానం B'
+      },
+
+      {
+        sec: 'physics', diff: 'med',
+        en: '38. The SI unit of electric potential difference (voltage) is:',
+        te: '38. విద్యుత్ పొటెన్షియల్ వ్యత్యాసం (Voltage) యొక్క SI యూనిట్?',
+        opts: [{ en: 'A. Ampere', te: 'ఆంపియర్' }, { en: 'B. Watt', te: 'వాట్' }, { en: 'C. Ohm', te: 'ఓమ్' }, { en: 'D. Volt', te: 'వోల్ట్' }],
+        ans: 3, hint: 'Named after Alessandro Volta; V = W/Q',
+        exp: 'Volt (V) = SI unit of potential difference. 1V = 1 J/C. సమాధానం D'
+      },
+
+      {
+        sec: 'physics', diff: 'med',
+        en: '39. Which of the following is NOT a fossil fuel?',
+        te: '39. కింది వాటిలో శిలాజ ఇంధనం (Fossil fuel) కానిది?',
+        opts: [{ en: 'A. Coal', te: 'బొగ్గు' }, { en: 'B. Petroleum', te: 'పెట్రోలియం' }, { en: 'C. Natural gas', te: 'సహజ వాయువు' }, { en: 'D. Hydrogen fuel', te: 'హైడ్రోజన్ ఇంధనం' }],
+        ans: 3, hint: 'Fossil fuels formed from ancient organisms; hydrogen is produced',
+        exp: 'Hydrogen fuel is not a fossil fuel — it is produced and is a clean energy source. సమాధానం D'
+      },
+
+      {
+        sec: 'physics', diff: 'med',
+        en: '40. The atomic number of Carbon is 6. How many electrons are in its outermost shell?',
+        te: '40. కార్బన్ పరమాణు సంఖ్య 6. దాని బాహ్య కక్ష్యలో ఎలక్ట్రాన్లు ఎన్ని?',
+        opts: [{ en: 'A. 2', te: '2' }, { en: 'B. 4', te: '4' }, { en: 'C. 6', te: '6' }, { en: 'D. 8', te: '8' }],
+        ans: 1, hint: 'Electronic configuration of C: 2,4 (K shell=2, L shell=4)',
+        exp: 'Carbon (Z=6): electron configuration = 2,4. Outermost shell has 4 electrons. సమాధానం B'
+      },
+
+      // ===== BIOLOGICAL SCIENCE (41-60) =====
+      {
+        sec: 'biology', secEn: 'Biological Science', secTe: 'జీవ శాస్త్రం', diff: 'med',
+        en: '41. The part of the flower that produces pollen grains is:',
+        te: '41. పువ్వులో పరాగ రేణువులు (Pollen grains) ఉత్పత్తయ్యే భాగం?',
+        opts: [{ en: 'A. Pistil', te: 'అండకేసరం' }, { en: 'B. Petal', te: 'దళాలు' }, { en: 'C. Anther', te: 'పరాగకోశం (Anther)' }, { en: 'D. Sepal', te: 'బాహ్యదళాలు' }],
+        ans: 2, hint: 'Anther = top part of stamen; produces pollen',
+        exp: 'Anther (పరాగకోశం) = part of stamen that produces pollen grains for pollination. సమాధానం C'
+      },
+
+      {
+        sec: 'biology', diff: 'med',
+        en: '42. Which layer of Earth contains water stored for long periods (Groundwater)?',
+        te: '42. భూగర్భ జలం (Groundwater) ఏ భూ పొరలో నిల్వ ఉంటుంది?',
+        opts: [{ en: 'A. Lithosphere', te: 'శిలావరణం' }, { en: 'B. Hydrosphere', te: 'జలావరణం' }, { en: 'C. Aquifer', te: 'జలభారం (Aquifer)' }, { en: 'D. Troposphere', te: 'ట్రోపోస్పియర్' }],
+        ans: 2, hint: 'Underground layer of permeable rock holding water',
+        exp: 'Aquifer = underground layer of porous rock that stores and yields groundwater. సమాధానం C'
+      },
+
+      {
+        sec: 'biology', diff: 'med',
+        en: '43. In a synapse (nerve junction), signals are transmitted by:',
+        te: '43. నాడీ సంధి (Synapse) లో సంకేతాలు ఏవిధంగా ప్రసారమవుతాయి?',
+        opts: [{ en: 'A. Electrical impulse only', te: 'విద్యుత్ సంకేతం మాత్రమే' }, { en: 'B. Chemical neurotransmitters', te: 'రసాయన నాడీ ప్రసారకాలు' }, { en: 'C. Blood', te: 'రక్తం' }, { en: 'D. Hormones only', te: 'హార్మోన్లు మాత్రమే' }],
+        ans: 1, hint: 'Dopamine, serotonin, acetylcholine are examples',
+        exp: 'Neurotransmitters (e.g., acetylcholine) carry signals across the synaptic gap. సమాధానం B'
+      },
+
+      {
+        sec: 'biology', diff: 'med',
+        en: '44. Plants that grow in deserts and store water in thick stems are called:',
+        te: '44. ఎడారులలో పెరిగే, మందమైన కాండంలో నీటిని నిల్వ చేసే మొక్కలు?',
+        opts: [{ en: 'A. Hydrophytes', te: 'జలజ మొక్కలు' }, { en: 'B. Mesophytes', te: 'మీసోఫైట్లు' }, { en: 'C. Xerophytes', te: 'శుష్క మొక్కలు (Xerophytes)' }, { en: 'D. Epiphytes', te: 'పరాశ్రయ మొక్కలు' }],
+        ans: 2, hint: 'Xero = dry; cactus is a classic example',
+        exp: 'Xerophytes = desert plants adapted to dry conditions; store water in stems/leaves. e.g., Cactus. సమాధానం C'
+      },
+
+      {
+        sec: 'biology', diff: 'med',
+        en: '45. The process by which organisms maintain a stable internal environment is:',
+        te: '45. జీవులు స్థిరమైన అంతర వాతావరణాన్ని నిర్వహించే ప్రక్రియ?',
+        opts: [{ en: 'A. Metabolism', te: 'జీవ చయాపచయం' }, { en: 'B. Homeostasis', te: 'సమస్థితి (Homeostasis)' }, { en: 'C. Osmosis', te: 'అభిసరణం' }, { en: 'D. Diffusion', te: 'వ్యాప్తి' }],
+        ans: 1, hint: 'Body temperature, blood sugar — kept constant by this mechanism',
+        exp: 'Homeostasis = maintenance of stable internal environment (temp, pH, glucose). సమాధానం B'
+      },
+
+      {
+        sec: 'biology', diff: 'med',
+        en: '46. The total number of bones in an adult human body is:',
+        te: '46. పెద్దవారి మానవ శరీరంలో మొత్తం ఎముకల సంఖ్య?',
+        opts: [{ en: 'A. 200', te: '200' }, { en: 'B. 206', te: '206' }, { en: 'C. 212', te: '212' }, { en: 'D. 186', te: '186' }],
+        ans: 1, hint: 'Babies have 300+; bones fuse as we grow to 206',
+        exp: 'Adult human skeleton has 206 bones. Babies have ~270-300 (many fuse later). సమాధానం B'
+      },
+
+      {
+        sec: 'biology', diff: 'med',
+        en: '47. Which part of the human brain controls hunger, thirst and body temperature?',
+        te: '47. ఆకలి, దాహం, శరీర ఉష్ణోగ్రతను నియంత్రించే మెదడు భాగం?',
+        opts: [{ en: 'A. Cerebrum', te: 'సెరిబ్రం' }, { en: 'B. Cerebellum', te: 'సెరిబెల్లం' }, { en: 'C. Hypothalamus', te: 'హైపోథాలమస్' }, { en: 'D. Medulla', te: 'మెడుల్లా' }],
+        ans: 2, hint: 'Hypo = below thalamus; regulates body homeostasis',
+        exp: 'Hypothalamus regulates hunger, thirst, body temperature, sleep — key homeostasis centre. సమాధానం C'
+      },
+
+      {
+        sec: 'biology', diff: 'med',
+        en: '48. The process of shedding of old skin in snakes and insects is called:',
+        te: '48. పాములు మరియు కీటకాలు పాత చర్మాన్ని వదులుకునే ప్రక్రియ?',
+        opts: [{ en: 'A. Metamorphosis', te: 'రూపాంతరం' }, { en: 'B. Moulting (Ecdysis)', te: 'కుబుసం వదలడం (Ecdysis)' }, { en: 'C. Regeneration', te: 'పునరుత్పత్తి' }, { en: 'D. Adaptation', te: 'అనుకూలన' }],
+        ans: 1, hint: 'Periodic shedding of exoskeleton/skin for growth',
+        exp: 'Moulting (Ecdysis) = periodic shedding of outer layer (skin/exoskeleton) for growth. సమాధానం B'
+      },
+
+      {
+        sec: 'biology', diff: 'med',
+        en: '49. Which pigment gives skin its colour?',
+        te: '49. చర్మానికి రంగు ఇచ్చే వర్ణకం?',
+        opts: [{ en: 'A. Haemoglobin', te: 'హిమోగ్లోబిన్' }, { en: 'B. Chlorophyll', te: 'క్లోరోఫిల్' }, { en: 'C. Melanin', te: 'మెలనిన్' }, { en: 'D. Carotene', te: 'కెరోటిన్' }],
+        ans: 2, hint: 'More melanin → darker skin; UV triggers its production',
+        exp: 'Melanin = pigment produced by melanocytes in skin. Determines skin, hair, eye colour. సమాధానం C'
+      },
+
+      {
+        sec: 'biology', diff: 'med',
+        en: '50. The vaccine for smallpox was developed by:',
+        te: '50. మశూచి (Smallpox) టీకా ఎవరు తయారుచేశారు?',
+        opts: [{ en: 'A. Louis Pasteur', te: 'లూయీ పాశ్చర్' }, { en: 'B. Alexander Fleming', te: 'అలెగ్జాండర్ ఫ్లెమింగ్' }, { en: 'C. Edward Jenner', te: 'ఎడ్వర్డ్ జెన్నర్' }, { en: 'D. Robert Koch', te: 'రాబర్ట్ కోచ్' }],
+        ans: 2, hint: 'Used cowpox virus to protect against smallpox in 1796',
+        exp: 'Edward Jenner developed the first vaccine (smallpox) in 1796 using cowpox. సమాధానం C'
+      },
+
+      {
+        sec: 'biology', diff: 'med',
+        en: '51. Which organ regulates the amount of water reabsorbed from urine in mammals?',
+        te: '51. క్షీరదాలలో మూత్రం నుండి నీరు తిరిగి శోషించే పరిమాణాన్ని నియంత్రించే అవయవం?',
+        opts: [{ en: 'A. Liver', te: 'కాలేయం' }, { en: 'B. Kidney (nephron)', te: 'మూత్రపిండం (నెఫ్రాన్)' }, { en: 'C. Lungs', te: 'ఊపిరితిత్తులు' }, { en: 'D. Skin', te: 'చర్మం' }],
+        ans: 1, hint: 'ADH hormone controls water reabsorption in tubules of kidney',
+        exp: 'Kidney (nephron tubules) reabsorbs water under ADH control. Concentrates urine. సమాధానం B'
+      },
+
+      {
+        sec: 'biology', diff: 'med',
+        en: '52. What is the role of decomposers in an ecosystem?',
+        te: '52. పర్యావరణ వ్యవస్థలో విఘటనకారుల (Decomposers) పాత్ర?',
+        opts: [{ en: 'A. Produce food by photosynthesis', te: 'కిరణజన్య సంయోగం ద్వారా ఆహారం తయారు చేయడం' }, { en: 'B. Break down dead matter and recycle nutrients', te: 'మృత పదార్థాలను విచ్ఛిన్నం చేసి పోషకాలు తిరిగి ఇవ్వడం' }, { en: 'C. Eat other animals', te: 'ఇతర జంతువులు తినడం' }, { en: 'D. Pollinate flowers', te: 'పరాగసంపర్కం చేయడం' }],
+        ans: 1, hint: 'Bacteria and fungi are main decomposers',
+        exp: 'Decomposers (bacteria, fungi) break down dead organisms → recycle nutrients into soil. సమాధానం B'
+      },
+
+      {
+        sec: 'biology', diff: 'med',
+        en: '53. Sickle cell anaemia is an example of:',
+        te: '53. సికిల్ సెల్ అనీమియా దేనికి ఉదాహరణ?',
+        opts: [{ en: 'A. Infectious disease', te: 'సంక్రామక వ్యాధి' }, { en: 'B. Genetic/Hereditary disorder', te: 'జన్యు / వంశపారంపర్య రుగ్మత' }, { en: 'C. Deficiency disease', te: 'లోప వ్యాధి' }, { en: 'D. Autoimmune disease', te: 'స్వయం రోగనిరోధక వ్యాధి' }],
+        ans: 1, hint: 'Passed from parents to children through genes — inherited',
+        exp: 'Sickle cell anaemia = genetic disorder; abnormal haemoglobin gene inherited from parents. సమాధానం B'
+      },
+
+      {
+        sec: 'biology', diff: 'med',
+        en: '54. Which is the male reproductive hormone in humans?',
+        te: '54. మానవుడిలో పురుష జనన హార్మోన్?',
+        opts: [{ en: 'A. Oestrogen', te: 'ఈస్ట్రోజెన్' }, { en: 'B. Progesterone', te: 'ప్రొజెస్టెరాన్' }, { en: 'C. Testosterone', te: 'టెస్టోస్టెరాన్' }, { en: 'D. FSH', te: 'FSH' }],
+        ans: 2, hint: 'Produced in testes; responsible for male secondary sexual characters',
+        exp: 'Testosterone = male sex hormone from testes. Controls secondary sexual characters. సమాధానం C'
+      },
+
+      {
+        sec: 'biology', diff: 'med',
+        en: '55. The minimum distance of distinct vision for a normal human eye is:',
+        te: '55. సాధారణ మానవ కంటికి స్పష్ట దృష్టికి కనీస దూరం?',
+        opts: [{ en: 'A. 15 cm', te: '15 సెం.' }, { en: 'B. 25 cm', te: '25 సెం.' }, { en: 'C. 50 cm', te: '50 సెం.' }, { en: 'D. 10 cm', te: '10 సెం.' }],
+        ans: 1, hint: 'Near point of normal eye — objects closer appear blurred',
+        exp: '25 cm = least distance of distinct vision for normal human eye (near point). సమాధానం B'
+      },
+
+      {
+        sec: 'biology', diff: 'med',
+        en: '56. Which type of plant tissue provides mechanical support?',
+        te: '56. మొక్కలలో యాంత్రిక సహాయం (Mechanical support) అందించే కణజాలం?',
+        opts: [{ en: 'A. Parenchyma', te: 'పేరెంకైమా' }, { en: 'B. Sclerenchyma', te: 'స్క్లెరెంకైమా' }, { en: 'C. Chlorenchyma', te: 'క్లోరెంకైమా' }, { en: 'D. Aerenchyma', te: 'ఏరెంకైమా' }],
+        ans: 1, hint: 'Dead cells with thick lignified walls — very strong',
+        exp: 'Sclerenchyma = dead cells with thick lignin-filled walls; provides mechanical strength. సమాధానం B'
+      },
+
+      {
+        sec: 'biology', diff: 'med',
+        en: '57. During which phase of mitosis does the nuclear envelope disappear?',
+        te: '57. మైటోసిస్ లో ఏ దశలో కేంద్రక పొర (Nuclear envelope) మాయమవుతుంది?',
+        opts: [{ en: 'A. Telophase', te: 'టెలోఫేజ్' }, { en: 'B. Metaphase', te: 'మెటాఫేజ్' }, { en: 'C. Anaphase', te: 'అనాఫేజ్' }, { en: 'D. Prophase', te: 'ప్రోఫేజ్' }],
+        ans: 3, hint: 'First stage of mitosis — chromosomes condense, nuclear membrane breaks down',
+        exp: 'During Prophase, chromosomes condense and nuclear envelope breaks down. సమాధానం D'
+      },
+
+      {
+        sec: 'biology', diff: 'med',
+        en: '58. Which process releases energy stored in glucose during cellular respiration?',
+        te: '58. కణ శ్వాసక్రియలో గ్లూకోజ్‌లో నిల్వ ఉన్న శక్తి విడుదలయ్యే ప్రక్రియ?',
+        opts: [{ en: 'A. Photosynthesis', te: 'కిరణజన్య సంయోగం' }, { en: 'B. Oxidation of glucose', te: 'గ్లూకోజ్ ఆక్సీకరణం' }, { en: 'C. Transpiration', te: 'వాష్పోత్సేకం' }, { en: 'D. Fermentation only', te: 'కిణ్వ ప్రక్రియ మాత్రమే' }],
+        ans: 1, hint: 'C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + ATP (energy)',
+        exp: 'Cellular respiration = oxidation of glucose → ATP energy. C₆H₁₂O₆+6O₂→6CO₂+6H₂O+38ATP. సమాధానం B'
+      },
+
+      {
+        sec: 'biology', diff: 'med',
+        en: '59. The phenomenon where organisms change colour to match surroundings is:',
+        te: '59. జీవులు చుట్టుపక్కల వాతావరణానికి అనుగుణంగా రంగు మార్చుకోవడం?',
+        opts: [{ en: 'A. Hibernation', te: 'శీత నిద్ర' }, { en: 'B. Camouflage', te: 'మాయదారి రంగు (Camouflage)' }, { en: 'C. Migration', te: 'వలస' }, { en: 'D. Regeneration', te: 'పునరుత్పత్తి' }],
+        ans: 1, hint: 'Chameleon is a classic example — predator avoidance',
+        exp: 'Camouflage = ability to blend with surroundings for protection. e.g., chameleon, stick insect. సమాధానం B'
+      },
+
+      {
+        sec: 'biology', diff: 'med',
+        en: '60. The term "Ecology" was coined in the year:',
+        te: '60. "Ecology" అనే పదం ఏ సంవత్సరంలో రూపొందించబడింది?',
+        opts: [{ en: 'A. 1859', te: '1859' }, { en: 'B. 1866', te: '1866' }, { en: 'C. 1900', te: '1900' }, { en: 'D. 1920', te: '1920' }],
+        ans: 1, hint: 'Ernst Haeckel coined it from Greek "oikos" (house)',
+        exp: 'Ernst Haeckel coined the term "Ecology" in 1866. Oikos=house, logos=study. సమాధానం B'
+      }
+    ];
+
+    const state = { answers: {}, hints: {}, reveals: {} };
+    let answered = 0, correct = 0, wrong = 0, curFilter = 'all';
+
+    function buildQ() {
+      const wrap = document.getElementById('qWrap');
+      wrap.innerHTML = '';
+      let lastSec = '';
+      Q.forEach((q, i) => {
+        if (curFilter !== 'all' && q.sec !== curFilter) return;
+        if ((q.secEn || q.secTe) && q.sec !== lastSec) {
+          lastSec = q.sec;
+          const lbl = document.createElement('div');
+          lbl.className = 'sec-label';
+          lbl.style.background = q.sec === 'maths' ? '#1a3a6e' : q.sec === 'physics' ? '#7a3a0a' : '#1a5a2e';
+          lbl.innerHTML = `<span class="sec-badge">${q.sec === 'maths' ? 'D.1.1' : q.sec === 'physics' ? 'D.1.2' : 'D.1.3'}</span>${q.secEn} / ${q.secTe}`;
+          wrap.appendChild(lbl);
+        }
+        const card = document.createElement('div');
+        card.className = 'q-card' + (state.answers[i] !== undefined ? (state.answers[i] === q.ans ? ' correct' : ' wrong') : '');
+        card.id = 'c' + i;
+        const db = q.diff === 'hard' ? '<span class="diff-badge diff-hard">★★ Hard</span>' : q.diff === 'easy' ? '<span class="diff-badge diff-easy">Easy</span>' : '<span class="diff-badge diff-med">★ Medium</span>';
+        const head = document.createElement('div');
+        head.className = 'q-head';
+        head.innerHTML = `<div class="q-num">${i + 1}</div><div class="q-body"><div class="q-en">${q.en}${db}</div><div class="q-te">${q.te}</div></div>`;
+        card.appendChild(head);
+        const opts = document.createElement('div');
+        opts.className = 'opts';
+        q.opts.forEach((o, oi) => {
+          const btn = document.createElement('button');
+          btn.className = 'opt';
+          btn.innerHTML = `<div class="opt-en">${o.en}</div><div class="opt-te">${o.te}</div>`;
+          btn.onclick = () => pick(i, oi);
+          if (state.answers[i] !== undefined) {
+            btn.disabled = true;
+            if (oi === q.ans) btn.classList.add('show-correct');
+            if (state.answers[i] === oi && oi !== q.ans) btn.classList.add('sel-wrong');
+            if (state.answers[i] === oi && oi === q.ans) btn.className = 'opt sel-correct';
+          }
+          opts.appendChild(btn);
+        });
+        card.appendChild(opts);
+        const hb = document.createElement('div');
+        hb.className = 'hint-box' + (state.hints[i] ? ' on' : '');
+        hb.id = 'h' + i;
+        hb.innerHTML = `💡 <strong>Hint:</strong> ${q.hint}`;
+        card.appendChild(hb);
+        const ab = document.createElement('div');
+        ab.className = 'ans-box' + (state.reveals[i] ? ' on' : '');
+        ab.id = 'a' + i;
+        ab.innerHTML = `✅ <strong>Answer / సమాధానం:</strong> ${q.exp}`;
+        card.appendChild(ab);
+        const btns = document.createElement('div');
+        btns.className = 'q-btns';
+        const hBtn = document.createElement('button');
+        hBtn.className = 'btn-hint' + (state.hints[i] ? ' active' : '');
+        hBtn.innerHTML = state.hints[i] ? '💡 Hide Hint' : '💡 Hint';
+        hBtn.onclick = () => { state.hints[i] = !state.hints[i]; buildQ(); setTimeout(() => document.getElementById('c' + i)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80); };
+        const cBtn = document.createElement('button');
+        cBtn.className = 'btn-check' + (state.reveals[i] ? ' active' : '');
+        cBtn.innerHTML = state.reveals[i] ? '✅ Hide Answer' : '✅ Check Answer';
+        cBtn.onclick = () => { state.reveals[i] = !state.reveals[i]; buildQ(); setTimeout(() => document.getElementById('c' + i)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80); };
+        btns.appendChild(hBtn); btns.appendChild(cBtn);
+        card.appendChild(btns);
+        wrap.appendChild(card);
+      });
+    }
+    function pick(qi, oi) {
+      if (state.answers[qi] !== undefined) return;
+      state.answers[qi] = oi; answered++;
+      if (oi === Q[qi].ans) correct++; else wrong++;
+      updateScore(); buildQ();
+      setTimeout(() => document.getElementById('c' + qi)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
+    }
+    function updateScore() {
+      document.getElementById('scoreDsp').textContent = correct + '/60';
+      document.getElementById('progTxt').textContent = answered + ' / 60 answered';
+      const p = Math.round(answered / 60 * 100);
+      document.getElementById('progPct').textContent = p + '%';
+      document.getElementById('progFill').style.width = p + '%';
+      document.getElementById('sAns').textContent = answered;
+      document.getElementById('sCorr').textContent = correct;
+      document.getElementById('sWrong').textContent = wrong;
+      document.getElementById('sPend').textContent = 60 - answered;
+
+      localStorage.setItem('tet_maths_score', JSON.stringify({
+        correct: correct,
+        attempted: answered,
+        total: 60
+      }));
+    }
+    function filter(s) {
+      curFilter = s;
+      document.querySelectorAll('.tab').forEach((b, i) => b.classList.toggle('active', ['all', 'maths', 'physics', 'biology'][i] === s));
+      buildQ(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function resetAll() {
+      if (!confirm('Reset all? / రీసెట్ చేయాలా?')) return;
+      Object.keys(state.answers).forEach(k => delete state.answers[k]);
+      Object.keys(state.hints).forEach(k => delete state.hints[k]);
+      Object.keys(state.reveals).forEach(k => delete state.reveals[k]);
+      answered = 0; correct = 0; wrong = 0;
+      localStorage.removeItem('tet_maths_score');
+      updateScore(); buildQ();
+    }
+    buildQ(); updateScore();
+  </script>
+</body>
+
+</html>

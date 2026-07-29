@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET II(A) - GRAND TEST - 23 | SURESHMATHSMATERIAL</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f3f8ff, #e8f1ff);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .home-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eef2f7;
+        }
+
+        .home-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #0b3d91;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 15px;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(11, 61, 145, 0.2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .brand {
+            font-size: 34px;
+            font-weight: 800;
+            color: #0b3d91;
+            letter-spacing: 1px;
+        }
+
+        .title {
+            margin-top: 8px;
+            font-size: 26px;
+            font-weight: 700;
+            color: #e63946;
+        }
+
+        .subtitle {
+            margin-top: 6px;
+            color: #555;
+            font-size: 16px;
+        }
+
+        /* Score Summary Banner */
+        .overall-score-card {
+            background: linear-gradient(135deg, #0b3d91, #1e5bb8);
+            color: white;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 20px rgba(11, 61, 145, 0.15);
+            text-align: center;
+        }
+
+        .overall-score-title {
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .overall-score-stats {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(5px);
+            padding: 12px 20px;
+            border-radius: 12px;
+            min-width: 140px;
+        }
+
+        .stat-val {
+            font-size: 24px;
+            font-weight: 800;
+            color: #ffeb3b;
+        }
+
+        .stat-lbl {
+            font-size: 13px;
+            margin-top: 4px;
+            opacity: 0.95;
+        }
+
+        .reset-btn {
+            margin-top: 14px;
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 6px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .reset-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+        }
+
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        .quiz-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            text-decoration: none;
+            background: #f5f9ff;
+            border: 2px solid #d7e7ff;
+            border-radius: 16px;
+            padding: 18px 22px;
+            transition: .3s;
+        }
+
+        .quiz-box:hover {
+            transform: translateY(-4px);
+            background: #eaf3ff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .quiz-info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .quiz-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: #0b3d91;
+        }
+
+        .score-badge {
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #2e7d32;
+            background: #e8f5e9;
+            padding: 4px 12px;
+            border-radius: 12px;
+            width: fit-content;
+            border: 1px solid #c8e6c9;
+        }
+
+        .score-badge.pending {
+            color: #555;
+            background: #eef2f7;
+            border-color: #d0d7de;
+        }
+
+        .arrow {
+            font-size: 28px;
+            color: #0b3d91;
+        }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 16px;
+            color: #666;
+            font-weight: 600;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="home-bar">
+            <a href="index.html" class="home-badge">🏠 Home Dashboard</a>
+            <span style="color: #666; font-weight: 600; font-size: 14px;">AP TET 2026</span>
+        </div>
+
+        <div class="header">
+            <div class="brand">SURESHMATHSMATERIAL</div>
+            <div class="title">TET II(A) - GRAND TEST - 23 </div>
+            <div class="subtitle">
+                Select any subject to start your test & track your scores
+            </div>
+        </div>
+
+        <!-- Overall Score Card -->
+        <div class="overall-score-card">
+            <div class="overall-score-title">🏆 Overall Performance Summary</div>
+            <div class="overall-score-stats">
+                <div class="stat-box">
+                    <div class="stat-val" id="total-score-val">0 / 150</div>
+                    <div class="stat-lbl">Total Score</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-val" id="total-correct-val">0</div>
+                    <div class="stat-lbl">Total Correct</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-val" id="total-attempted-val">0 / 150</div>
+                    <div class="stat-lbl">Total Attempted</div>
+                </div>
+            </div>
+            <button class="reset-btn" onclick="resetAllScores()">🔄 Reset All Scores</button>
+        </div>
+
+        <div class="quiz-grid">
+
+            <a href="cdpquiz8_15-6-26.html" class="quiz-box">
+                <div class="quiz-info">
+                    <span class="quiz-name">📘 CDP Quiz</span>
+                    <span class="score-badge pending" id="cdp-badge">Score: 0 / 30</span>
+                </div>
+                <span class="arrow">➜</span>
+            </a>
+
+            <a href="teluguquiz7_15-6-26 (1).html" class="quiz-box">
+                <div class="quiz-info">
+                    <span class="quiz-name">📝 Telugu Quiz</span>
+                    <span class="score-badge pending" id="telugu-badge">Score: 0 / 30</span>
+                </div>
+                <span class="arrow">➜</span>
+            </a>
+
+            <a href="englishquiz8_15-6-26.html" class="quiz-box">
+                <div class="quiz-info">
+                    <span class="quiz-name">📖 English Quiz</span>
+                    <span class="score-badge pending" id="english-badge">Score: 0 / 30</span>
+                </div>
+                <span class="arrow">➜</span>
+            </a>
+
+            <a href="mathspsbsquiz6_15-6-26.html" class="quiz-box">
+                <div class="quiz-info">
+                    <span class="quiz-name">📐 Maths / PS / BS Quiz</span>
+                    <span class="score-badge pending" id="maths-badge">Score: 0 / 60</span>
+                </div>
+                <span class="arrow">➜</span>
+            </a>
+
+        </div>
+
+        <div class="footer">
+            © SURESHMATHSMATERIAL | AP TET & DSC Preparation
+        </div>
+
+    </div>
+
+    <script>
+        function loadDashboardScores() {
+            const cdp = JSON.parse(localStorage.getItem('tet_cdp_score') || '{"correct":0, "attempted":0, "total":30}');
+            const telugu = JSON.parse(localStorage.getItem('tet_telugu_score') || '{"correct":0, "attempted":0, "total":30}');
+            const english = JSON.parse(localStorage.getItem('tet_english_score') || '{"correct":0, "attempted":0, "total":30}');
+            const maths = JSON.parse(localStorage.getItem('tet_maths_score') || '{"correct":0, "attempted":0, "total":60}');
+
+            updateBadge('cdp-badge', cdp, 30);
+            updateBadge('telugu-badge', telugu, 30);
+            updateBadge('english-badge', english, 30);
+            updateBadge('maths-badge', maths, 60);
+
+            const totalCorrect = cdp.correct + telugu.correct + english.correct + maths.correct;
+            const totalAttempted = cdp.attempted + telugu.attempted + english.attempted + maths.attempted;
+
+            document.getElementById('total-score-val').textContent = `${totalCorrect} / 150`;
+            document.getElementById('total-correct-val').textContent = totalCorrect;
+            document.getElementById('total-attempted-val').textContent = `${totalAttempted} / 150`;
+        }
+
+        function updateBadge(id, scoreObj, maxTotal) {
+            const badge = document.getElementById(id);
+            if (scoreObj && scoreObj.attempted > 0) {
+                badge.textContent = `Score: ${scoreObj.correct} / ${maxTotal} (${scoreObj.attempted} Attempted)`;
+                badge.className = 'score-badge';
+            } else {
+                badge.textContent = `Score: 0 / ${maxTotal} (Not Started)`;
+                badge.className = 'score-badge pending';
+            }
+        }
+
+        function resetAllScores() {
+            if (confirm('Are you sure you want to reset all test scores? / మీ మార్కులన్నీ రీసెట్ చేయాలా?')) {
+                localStorage.removeItem('tet_cdp_score');
+                localStorage.removeItem('tet_telugu_score');
+                localStorage.removeItem('tet_english_score');
+                localStorage.removeItem('tet_maths_score');
+                loadDashboardScores();
+            }
+        }
+
+        window.onload = loadDashboardScores;
+    </script>
+
+</body>
+
+</html>

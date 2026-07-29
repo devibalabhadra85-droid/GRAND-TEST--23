@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>APTET 2026 - English Language 2 | Day 8 Quiz (Timer + Print)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px 30px 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Header */
+        .header-section {
+            text-align: center;
+            background: linear-gradient(135deg, #0D47A1, #1A237E);
+            color: #fff;
+            padding: 18px 20px 14px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .header-section h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .header-section h2 {
+            margin: 6px 0 2px;
+            font-size: 22px;
+            color: #FFEB3B;
+        }
+
+        /* Sticky Top Navigation & Score Bar */
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: #ffffff;
+            padding: 12px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            border: 1px solid #0D47A1;
+        }
+
+        .home-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #0D47A1, #1A237E);
+            color: #fff;
+            padding: 8px 18px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .home-btn:hover {
+            opacity: 0.9;
+            transform: scale(1.03);
+        }
+
+        .score-panel {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            flex-wrap: wrap;
+        }
+
+        .score-box {
+            background: #E8EAF6;
+            color: #1A237E;
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid #C5CAE9;
+        }
+
+        .score-box strong {
+            font-size: 15px;
+        }
+
+        /* Timer & Controls */
+        .timer-controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            background: #E8EAF6;
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin-bottom: 22px;
+            border: 1px solid #C5CAE9;
+        }
+
+        .timer-box {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .timer-box span {
+            font-weight: 600;
+            font-size: 18px;
+            color: #1A237E;
+        }
+
+        #timerDisplay {
+            font-size: 38px;
+            font-weight: 700;
+            font-family: 'Courier New', monospace;
+            background: #1A237E;
+            color: #fff;
+            padding: 6px 18px;
+            border-radius: 6px;
+            min-width: 100px;
+            text-align: center;
+        }
+
+        #timerDisplay.warning {
+            background: #E65100;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .timer-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .timer-actions button {
+            padding: 8px 18px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-start {
+            background: #2E7D32;
+            color: #fff;
+        }
+
+        .btn-start:hover {
+            background: #1B5E20;
+        }
+
+        .btn-start:disabled {
+            background: #9E9E9E;
+            cursor: not-allowed;
+        }
+
+        .btn-pause {
+            background: #F57F17;
+            color: #fff;
+        }
+
+        .btn-pause:hover {
+            background: #E65100;
+        }
+
+        .btn-pause:disabled {
+            background: #9E9E9E;
+            cursor: not-allowed;
+        }
+
+        .btn-reset {
+            background: #C62828;
+            color: #fff;
+        }
+
+        .print-controls {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .print-controls button {
+            padding: 8px 18px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-print-student {
+            background: #1565C0;
+            color: #fff;
+        }
+
+        .btn-print-teacher {
+            background: #6A1B9A;
+            color: #fff;
+        }
+
+        .mode-indicator {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            background: #E0E0E0;
+            margin-left: 6px;
+        }
+
+        .mode-indicator.student {
+            background: #BBDEFB;
+            color: #0D47A1;
+        }
+
+        .mode-indicator.teacher {
+            background: #E1BEE7;
+            color: #4A148C;
+        }
+
+        /* Question Cards */
+        .question-card {
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 20px 22px;
+            margin-bottom: 22px;
+            background: #fafafa;
+        }
+
+        .question-card:hover {
+            border-color: #90CAF9;
+        }
+
+        .question-text {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #0D47A1;
+        }
+
+        .options {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 10px 0;
+        }
+
+        .options li {
+            margin-bottom: 8px;
+            padding: 10px 14px;
+            background: #fff;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .options li:hover {
+            background: #E3F2FD;
+            border-color: #64B5F6;
+        }
+
+        .options li label {
+            cursor: pointer;
+            display: block;
+        }
+
+        .options li input[type="radio"] {
+            margin-right: 12px;
+            accent-color: #1A237E;
+        }
+
+        .btn-group {
+            margin-top: 10px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-group button {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-hint {
+            background: #FFB300;
+            color: #333;
+        }
+
+        .btn-check {
+            background: #2E7D32;
+            color: #fff;
+        }
+
+        .feedback-box {
+            margin-top: 12px;
+            padding: 14px 16px;
+            border-radius: 6px;
+            display: none;
+            border: 1px solid transparent;
+        }
+
+        .feedback-box.correct {
+            display: block;
+            background: #E8F5E9;
+            color: #1B5E20;
+            border-color: #A5D6A7;
+        }
+
+        .feedback-box.incorrect {
+            display: block;
+            background: #FFEBEE;
+            color: #B71C1C;
+            border-color: #EF9A9A;
+        }
+
+        .explanation {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px dashed #ccc;
+            font-style: italic;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.55);
+        }
+
+        .modal-content {
+            background: #fff;
+            margin: 12% auto;
+            padding: 24px 28px;
+            border-radius: 10px;
+            max-width: 550px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+        }
+
+        .modal-content .close {
+            position: absolute;
+            top: 10px;
+            right: 18px;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        .modal-content h3 {
+            color: #F57F17;
+        }
+
+        /* Footer */
+        .footer-section {
+            text-align: center;
+            background: #EDE7F6;
+            padding: 18px 20px;
+            border-radius: 10px;
+            margin-top: 28px;
+        }
+
+        .footer-name {
+            font-size: 20px;
+            font-weight: 700;
+            color: #311B92;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: #fff;
+                padding: 10px;
+            }
+
+            .container {
+                box-shadow: none;
+                padding: 10px;
+                max-width: 100%;
+            }
+
+            .timer-controls,
+            .btn-group,
+            .print-controls,
+            .timer-actions,
+            .no-print {
+                display: none !important;
+            }
+
+            .question-card {
+                border: 1px solid #ddd;
+                page-break-inside: avoid;
+            }
+
+            .options li input {
+                display: none;
+            }
+
+            .feedback-box {
+                display: none !important;
+            }
+
+            .print-teacher .feedback-box {
+                display: block !important;
+            }
+
+            .print-student .feedback-box {
+                display: none !important;
+            }
+
+            .modal {
+                display: none;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 12px 14px;
+            }
+
+            .timer-controls {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 12px;
+            }
+
+            .timer-box {
+                justify-content: center;
+            }
+
+            .timer-actions,
+            .print-controls {
+                justify-content: center;
+            }
+
+            #timerDisplay {
+                font-size: 30px;
+                min-width: 80px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container" id="mainContainer">
+
+        <div class="top-nav">
+            <a href="index.html" class="home-btn">🏠 Home</a>
+            <div class="score-panel">
+                <div class="score-box">Attempted: <strong id="eng-attempted">0/30</strong></div>
+                <div class="score-box">Correct: <strong id="eng-correct" style="color:#2e7d32;">0</strong></div>
+                <div class="score-box">Wrong: <strong id="eng-wrong" style="color:#c62828;">0</strong></div>
+                <div class="score-box">Score: <strong id="eng-score">0 / 30</strong></div>
+            </div>
+        </div>
+
+        <div class="header-section">
+            <h2>SURESHMATHSMATERIAL</h2>
+            <h1>APTET 2026 – Paper II(A)</h1>
+            <h2>English Language 2</h2>
+            <h3>GRAND TEST - 23 (30 MCQs | Timer & Print)</h3>
+        </div>
+
+        <div class="timer-controls no-print">
+            <div class="timer-box">
+                <span>⏱ Timer</span>
+                <div id="timerDisplay">00:00</div>
+            </div>
+            <div class="timer-actions">
+                <button class="btn-start" id="btnStart" onclick="startTimer()">▶ Start</button>
+                <button class="btn-pause" id="btnPause" onclick="pauseTimer()" disabled>⏸ Pause</button>
+                <button class="btn-reset" onclick="resetTimer()">⟳ Reset</button>
+            </div>
+            <div class="print-controls">
+                <button class="btn-print-student" onclick="printQuiz('student')">🖨 Student Print (No Answers)</button>
+                <button class="btn-print-teacher" onclick="printQuiz('teacher')">📘 Teacher Print (With
+                    Answers)</button>
+                <span id="modeIndicator" class="mode-indicator student">Student mode</span>
+            </div>
+        </div>
+
+        <div id="quiz-container"></div>
+
+        <div class="footer-section">
+            <p><i>Prepared by</i></p>
+            <p class="footer-name">K. Muneeswara Reddy</p>
+            <!-- <p>SA (Maths) | ZPHS Gundeligunta, Tirupati Dist</p> -->
+        </div>
+    </div>
+
+    <!-- Hint Modal -->
+    <div id="hintModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeHint()">&times;</span>
+            <h3>💡 Hint</h3>
+            <p id="hintText" style="color:#0D47A1; font-weight:bold;"></p>
+        </div>
+    </div>
+
+    <script>
+        // ===================== 30 NEW ENGLISH LANGUAGE MCQs (Day 8) =====================
+        const questionsData = [
+            { id: 1, q_en: "Choose the synonym of 'LACONIC'.", opts: ["A. Verbose", "B. Brief", "C. Lengthy", "D. Talkative"], ans: "B", hint: "Using few words.", exp: "'Laconic' means using very few words; concise." },
+            { id: 2, q_en: "Antonym of 'MITIGATE'.", opts: ["A. Alleviate", "B. Reduce", "C. Aggravate", "D. Lessen"], ans: "C", hint: "Mitigate means to make less severe.", exp: "The opposite is to worsen or aggravate." },
+            { id: 3, q_en: "Idiom 'To be in the same boat' means:", opts: ["A. To be stranded", "B. To share the same situation", "C. To travel together", "D. To compete"], ans: "B", hint: "Similar circumstances.", exp: "It means facing the same difficulties." },
+            { id: 4, q_en: "Phrasal verb: 'The manager ______ the proposal due to lack of funds.'", opts: ["A. turned down", "B. turned up", "C. turned off", "D. turned on"], ans: "A", hint: "Reject or refuse.", exp: "'Turn down' means to reject." },
+            { id: 5, q_en: "One word for 'A government by the people'.", opts: ["A. Autocracy", "B. Democracy", "C. Bureaucracy", "D. Aristocracy"], ans: "B", hint: "Rule by citizens.", exp: "Democracy is government by the people." },
+            { id: 6, q_en: "Fill: 'She ______ her homework when I called her.'", opts: ["A. did", "B. was doing", "C. has done", "D. is doing"], ans: "B", hint: "Past continuous for ongoing action in past.", exp: "She was doing (interrupted action)." },
+            { id: 7, q_en: "Passive: 'The company will launch a new product.'", opts: ["A. A new product is launched.", "B. A new product will be launched.", "C. A new product was launched.", "D. A new product has been launched."], ans: "B", hint: "Future simple passive.", exp: "will be + V3 → 'will be launched'." },
+            { id: 8, q_en: "Indirect: He said, 'I have finished my work.'", opts: ["A. He said that he finished his work.", "B. He said that he has finished his work.", "C. He said that he had finished his work.", "D. He said that I have finished my work."], ans: "C", hint: "Present perfect becomes past perfect.", exp: "'have finished' → 'had finished'." },
+            { id: 9, q_en: "Agreement: 'The committee ______ issued its decision.'", opts: ["A. have", "B. are", "C. has", "D. were"], ans: "C", hint: "Committee as a single unit.", exp: "Collective noun 'committee' takes singular verb 'has'." },
+            { id: 10, q_en: "Modal for obligation: 'You ______ wear a uniform in this school.'", opts: ["A. can", "B. may", "C. must", "D. might"], ans: "C", hint: "Strong necessity.", exp: "'Must' expresses obligation or rule." },
+            { id: 11, q_en: "Preposition: 'He is familiar ______ this area.'", opts: ["A. with", "B. to", "C. in", "D. at"], ans: "A", hint: "Familiar with something.", exp: "Correct collocation: 'familiar with'." },
+            { id: 12, q_en: "Conjunction: 'He worked hard ______ he failed.'", opts: ["A. but", "B. so", "C. and", "D. because"], ans: "A", hint: "Contrast.", exp: "'But' shows unexpected result." },
+            { id: 13, q_en: "Identify error: 'She is more taller than her sister.'", opts: ["A. is", "B. more", "C. taller", "D. sister"], ans: "B", hint: "Double comparative.", exp: "Use 'taller' without 'more'." },
+            { id: 14, q_en: "Question tag: 'I am right, ______?'", opts: ["A. am I", "B. aren't I", "C. amn't I", "D. isn't it"], ans: "B", hint: "Tag for 'I am' is 'aren't I'.", exp: "I am right, aren't I?" },
+            { id: 15, q_en: "Change degree: 'He is not as intelligent as his brother.' (Comparative)", opts: ["A. His brother is more intelligent than him.", "B. His brother is not as intelligent.", "C. He is more intelligent.", "D. He is less intelligent than his brother."], ans: "A", hint: "Positive to comparative.", exp: "Comparative: 'His brother is more intelligent than him.'" },
+            { id: 16, q_en: "Identify the adjective clause: 'The man who helped me is my uncle.'", opts: ["A. The man", "B. who helped me", "C. is my uncle", "D. my uncle"], ans: "B", hint: "Clause modifying 'man'.", exp: "'who helped me' is an adjective clause." },
+            { id: 17, q_en: "Which is an imperative sentence?", opts: ["A. She is reading.", "B. Please sit down.", "C. What a view!", "D. Where is the book?"], ans: "B", hint: "Expresses command or request.", exp: "Imperative sentences give orders or requests." },
+            { id: 18, q_en: "Convert to indirect: 'Good morning, sir,' said the student.", opts: ["A. The student wished good morning to sir.", "B. The student said good morning.", "C. The student respectfully greeted the sir.", "D. The student wished the teacher good morning."], ans: "D", hint: "Greetings are reported as 'wished'.", exp: "Indirect: 'The student wished the teacher good morning.'" },
+            { id: 19, q_en: "Which is a voiced fricative?", opts: ["A. /f/", "B. /v/", "C. /s/", "D. /θ/"], ans: "B", hint: "Vocal cords vibrate; friction sound.", exp: "/v/ is voiced; /f/,/s/,/θ/ are voiceless." },
+            { id: 20, q_en: "Syllables in 'PHOTOGRAPHY'.", opts: ["A. 3", "B. 4", "C. 5", "D. 6"], ans: "B", hint: "pho-tog-ra-phy", exp: "4 syllables." },
+            { id: 21, q_en: "Stress pattern in 'REFERENCE'.", opts: ["A. First syllable", "B. Second syllable", "C. Third syllable", "D. Fourth"], ans: "A", hint: "REF-er-ence", exp: "Primary stress on first syllable." },
+            { id: 22, q_en: "In a formal letter, 'Subject' line is written:", opts: ["A. After the salutation", "B. Before the salutation", "C. At the end", "D. After signature"], ans: "A", hint: "Subject comes after salutation.", exp: "Typically: Salutation → Subject → Body." },
+            { id: 23, q_en: "Email attachment: Which is acceptable?", opts: ["A. .exe file", "B. .pdf file", "C. .scr file", "D. .bat file"], ans: "B", hint: "Safe document format.", exp: ".pdf is widely accepted and safe." },
+            { id: 24, q_en: "Report writing: The 'byline' contains:", opts: ["A. Date of report", "B. Name of the reporter", "C. Headline", "D. Place"], ans: "B", hint: "Author's name.", exp: "Byline gives the writer's name." },
+            { id: 25, q_en: "Reading: 'The text provides step-by-step instructions' indicates:", opts: ["A. Narrative", "B. Descriptive", "C. Procedural", "D. Persuasive"], ans: "C", hint: "How-to guide.", exp: "Procedural texts explain a process step by step." },
+            { id: 26, q_en: "Unseen passage: 'The author's attitude is skeptical' means:", opts: ["A. Doubtful", "B. Positive", "C. Neutral", "D. Angry"], ans: "A", hint: "Skepticism = doubt.", exp: "Skeptical means having doubts." },
+            { id: 27, q_en: "Correct spelling:", opts: ["A. Recommend", "B. Recomend", "C. Reccomend", "D. Recamend"], ans: "A", hint: "One 'c', one 'm'.", exp: "Recommend is correct." },
+            { id: 28, q_en: "Dictionary order: Which word comes FIRST?", opts: ["A. Practice", "B. Practise", "C. Practical", "D. Practically"], ans: "C", hint: "Compare letters.", exp: "Practical → Practice → Practise → Practically." },
+            { id: 29, q_en: "Change voice: 'Let the door be opened.' (Active)", opts: ["A. Open the door.", "B. Let us open the door.", "C. You open the door.", "D. The door is opened."], ans: "A", hint: "Imperative passive to active.", exp: "Active imperative: 'Open the door.'" },
+            { id: 30, q_en: "Conditional: 'If you heat ice, it ______.'", opts: ["A. melts", "B. would melt", "C. will melt", "D. melted"], ans: "A", hint: "Universal truth / zero conditional.", exp: "Zero conditional: present simple in both clauses." }
+        ];
+
+        // Render
+        const quizContainer = document.getElementById("quiz-container");
+        function loadQuestions() {
+            quizContainer.innerHTML = '';
+            questionsData.forEach((q, idx) => {
+                let optHtml = '';
+                q.opts.forEach(opt => {
+                    let letter = opt.charAt(0);
+                    let text = opt.substring(2);
+                    optHtml += `
+                    <li>
+                        <label>
+                            <input type="radio" name="q${q.id}" value="${letter}">
+                            <b>${letter}.</b> ${text}
+                        </label>
+                    </li>
+                `;
+                });
+                const card = `
+                <div class="question-card" id="card-${q.id}">
+                    <div class="question-text">Q${idx + 1}. ${q.q_en}</div>
+                    <ul class="options">${optHtml}</ul>
+                    <div class="btn-group no-print">
+                        <button class="btn-hint" onclick="showHint(${q.id})">💡 Hint</button>
+                        <button class="btn-check" onclick="checkAnswer(${q.id},'${q.ans}')">✅ Check</button>
+                    </div>
+                    <div id="feedback-${q.id}" class="feedback-box">
+                        <strong id="result-msg-${q.id}"></strong>
+                        <div class="explanation"><b>Explanation:</b> ${q.exp}</div>
+                    </div>
+                </div>
+            `;
+                quizContainer.innerHTML += card;
+            });
+        }
+
+        // Hint modal
+        function showHint(id) {
+            const q = questionsData.find(item => item.id === id);
+            document.getElementById("hintText").innerText = q.hint;
+            document.getElementById("hintModal").style.display = "block";
+        }
+        function closeHint() {
+            document.getElementById("hintModal").style.display = "none";
+        }
+        window.onclick = function (e) {
+            if (e.target === document.getElementById("hintModal")) closeHint();
+        };
+
+        // Check answer
+        let engUserAnswers = {};
+
+        function checkAnswer(id, correct) {
+            const selected = document.querySelector(`input[name="q${id}"]:checked`);
+            const box = document.getElementById(`feedback-${id}`);
+            const msg = document.getElementById(`result-msg-${id}`);
+            if (!selected) {
+                alert("Please select an option first!");
+                return;
+            }
+            box.style.display = "block";
+            const isCorrect = (selected.value === correct);
+            if (isCorrect) {
+                box.className = "feedback-box correct";
+                msg.innerText = "🎉 Correct!";
+            } else {
+                box.className = "feedback-box incorrect";
+                msg.innerText = `❌ Incorrect. Correct answer is '${correct}'.`;
+            }
+
+            engUserAnswers[id] = isCorrect;
+            updateEngScore();
+        }
+
+        function updateEngScore() {
+            const total = questionsData.length;
+            const attempted = Object.keys(engUserAnswers).length;
+            let correct = 0;
+            Object.values(engUserAnswers).forEach(val => { if (val) correct++; });
+            const wrong = attempted - correct;
+
+            document.getElementById('eng-attempted').textContent = `${attempted}/${total}`;
+            document.getElementById('eng-correct').textContent = correct;
+            document.getElementById('eng-wrong').textContent = wrong;
+            document.getElementById('eng-score').textContent = `${correct} / ${total}`;
+
+            localStorage.setItem('tet_english_score', JSON.stringify({
+                correct: correct,
+                attempted: attempted,
+                total: total
+            }));
+        }
+
+        // Timer (count-up from 0 to 30 min)
+        let timerSeconds = 0;
+        let timerInterval = null;
+        let isRunning = false;
+        const timerDisplay = document.getElementById("timerDisplay");
+        const btnStart = document.getElementById("btnStart");
+        const btnPause = document.getElementById("btnPause");
+
+        function updateTimerDisplay() {
+            let mins = Math.floor(timerSeconds / 60);
+            let secs = timerSeconds % 60;
+            timerDisplay.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            if (timerSeconds >= 28 * 60) timerDisplay.classList.add("warning");
+            else timerDisplay.classList.remove("warning");
+        }
+
+        function startTimer() {
+            if (isRunning) return;
+            if (timerSeconds >= 1800) {
+                alert("Time is up! Quiz completed.");
+                return;
+            }
+            isRunning = true;
+            btnStart.disabled = true;
+            btnPause.disabled = false;
+            timerInterval = setInterval(() => {
+                timerSeconds++;
+                updateTimerDisplay();
+                if (timerSeconds >= 1800) {
+                    clearInterval(timerInterval);
+                    isRunning = false;
+                    btnStart.disabled = true;
+                    btnPause.disabled = true;
+                    timerDisplay.classList.add("warning");
+                    alert("⏰ Time's up! 30 minutes completed.");
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            if (!isRunning) return;
+            clearInterval(timerInterval);
+            isRunning = false;
+            btnStart.disabled = false;
+            btnPause.disabled = true;
+        }
+
+        function resetTimer() {
+            clearInterval(timerInterval);
+            isRunning = false;
+            timerSeconds = 0;
+            updateTimerDisplay();
+            timerDisplay.classList.remove("warning");
+            btnStart.disabled = false;
+            btnPause.disabled = true;
+        }
+
+        // Print modes
+        function printQuiz(mode) {
+            const container = document.getElementById("mainContainer");
+            const indicator = document.getElementById("modeIndicator");
+            container.classList.remove("print-student", "print-teacher");
+            if (mode === "student") {
+                container.classList.add("print-student");
+                indicator.textContent = "Student mode";
+                indicator.className = "mode-indicator student";
+            } else {
+                container.classList.add("print-teacher");
+                indicator.textContent = "Teacher mode";
+                indicator.className = "mode-indicator teacher";
+            }
+            setTimeout(() => window.print(), 200);
+        }
+
+        // Initialize
+        window.onload = () => {
+            loadQuestions();
+            updateTimerDisplay();
+            updateEngScore();
+        };
+    </script>
+</body>
+
+</html>
